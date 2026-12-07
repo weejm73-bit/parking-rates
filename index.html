@@ -1,0 +1,1623 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F4F1EB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#090E16" media="(prefers-color-scheme: dark)">
+<title>파킹통장 금리판 · 2026-12-05 공식 상품공시 기준</title>
+<meta name="description" content="2026-12-05 각 저축은행 공식 상품공시를 직접 확인한 파킹통장 15종 금리 순위. 세전·세후 실효금리와 예치금별 예상 이자를 바로 계산합니다.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="파킹통장 금리판 · 세전 → 세후 실효금리 순위">
+<meta property="og:description" content="2026-12-05 공식 상품공시 기준 파킹통장 15종. 예치금을 넣으면 상품별 연·월 예상 이자를 바로 계산해 드립니다.">
+<meta property="og:locale" content="ko_KR">
+<meta name="robots" content="index,follow">
+<style>
+:root{
+  --bg:#F4F1EB; --bg-2:#EDE9E1; --card:#FFFFFF;
+  --ink:#111C2E; --ink-2:#48546A; --muted:#8A94A3;
+  --line:rgba(17,28,46,.11); --line-2:rgba(17,28,46,.06);
+  --accent:#8F6516; --accent-2:#B9892F; --accent-soft:rgba(143,101,22,.09);
+  --teal:#0E7C66; --warn:#A8412F; --warn-soft:rgba(168,65,47,.08);
+  --seg:#EBE6DD;
+  --shadow:0 1px 1px rgba(17,28,46,.03), 0 10px 26px -20px rgba(17,28,46,.45);
+}
+[data-theme="dark"]{
+  --bg:#090E16; --bg-2:#0D1420; --card:#121B27;
+  --ink:#EEF2F8; --ink-2:#AAB5C6; --muted:#78859A;
+  --line:rgba(238,242,248,.11); --line-2:rgba(238,242,248,.06);
+  --accent:#E5B65F; --accent-2:#F0C878; --accent-soft:rgba(229,182,95,.13);
+  --teal:#4FD1B0; --warn:#FF9483; --warn-soft:rgba(255,148,131,.10);
+  --seg:#1A2433;
+  --shadow:0 1px 0 rgba(255,255,255,.03), 0 14px 34px -26px #000;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{
+  font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  font-size:15px;line-height:1.45;
+  -webkit-font-smoothing:antialiased;
+  padding:0 14px calc(26px + env(safe-area-inset-bottom));
+  max-width:780px;margin:0 auto;
+}
+/* PC·태불릿은 더 넓게 — 블로그 링크로 데스크톱에서도 자주 열린다 */
+@media(min-width:1020px){
+  body{max-width:1000px;padding:0 26px 44px}
+  h1{font-size:22px}
+  .sub{font-size:12px}
+  .top{padding-top:22px;padding-bottom:14px}
+  .board{padding:16px 18px 15px}
+  .card{padding:14px 15px 12px}
+  .ri{padding:11px 13px 9px 14px}
+  .result-head h2{font-size:14px}
+  .banner{font-size:13px}
+  .amt-line{max-width:430px}
+  footer,.refs .rlist{max-width:840px}
+}
+.mono{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent-soft)}
+
+/* ── 상단 ───────────────────────── */
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;
+  padding:calc(14px + env(safe-area-inset-top)) 2px 12px}
+.brand{display:flex;gap:10px;align-items:center;min-width:0}
+.brand>div{min-width:0}
+.mark{width:36px;height:36px;border-radius:12px;background:var(--accent-soft);border:1px solid var(--line);
+  display:grid;place-items:center;font-size:18px;flex:0 0 auto}
+h1{margin:0;font-size:19px;font-weight:800;letter-spacing:-.5px;line-height:1.15;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sub{margin:2px 0 0;font-size:11px;color:var(--muted);font-weight:600;letter-spacing:.01em;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:370px){
+  h1{font-size:17px}
+  .sub{font-size:10px}
+  .mark{width:30px;height:30px;font-size:15px;border-radius:10px}
+  .icon-btn{width:30px;height:30px;font-size:13px}
+  #amt{font-size:26px}
+  .chips .chip{padding:4px 8px;font-size:11px}
+  .top{flex-wrap:wrap;row-gap:7px}
+  .brand{flex:1 1 100%}
+  .tools{width:100%;justify-content:flex-end}
+  .board-head .bh-basis,.board-head .bh-basis + .dot{display:none}
+}
+.tools{display:flex;gap:6px;align-items:center;flex:0 0 auto}
+.icon-btn{width:34px;height:34px;border-radius:11px;border:1px solid var(--line);background:var(--card);
+  display:grid;place-items:center;font-size:15px;color:var(--ink-2)}
+
+/* ── 금리판 ─────────────────────── */
+.board{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);
+  padding:13px 14px 12px;margin-bottom:12px}
+.board-head{display:flex;align-items:center;gap:7px;font-size:10.5px;font-weight:700;
+  color:var(--muted);letter-spacing:.02em;text-transform:uppercase;flex-wrap:wrap;row-gap:3px}
+.board-head .dot{width:3px;height:3px;border-radius:50%;background:var(--muted);opacity:.6;flex:0 0 auto}
+.board-head span{white-space:nowrap}
+.board-head #lastcheck{color:var(--teal)}
+.amount{margin-top:10px}
+.amount label{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.02em}
+.amt-line{display:flex;align-items:baseline;gap:5px;border-bottom:1.5px solid var(--line);
+  padding-bottom:6px;margin-top:2px}
+#amt{flex:1 1 auto;min-width:0;border:0;background:none;padding:0;font-size:31px;font-weight:700;
+  color:var(--ink);caret-color:var(--accent);width:100%;font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  font-variant-numeric:tabular-nums;letter-spacing:-.035em}
+#amt:focus{outline:none}
+.amt-line .won{font-size:15px;font-weight:700;color:var(--ink-2)}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+.chip{border:1px solid var(--line);background:transparent;border-radius:999px;padding:5px 10px;
+  font-size:12px;font-weight:600;color:var(--ink-2);white-space:nowrap}
+.chip.on{background:var(--accent-soft);border-color:var(--accent-2);color:var(--accent)}
+.amount .chip{font-size:11.5px;padding:4.5px 9px}
+
+.controls{display:flex;flex-wrap:wrap;gap:8px 12px;margin-top:12px;padding-top:11px;border-top:1px solid var(--line-2)}
+.ctl{display:flex;align-items:center;gap:7px;min-width:0}
+.ctl-label{font-size:11px;font-weight:700;color:var(--muted);flex:0 0 auto}
+.seg{display:inline-flex;background:var(--seg);border-radius:11px;padding:2px;gap:2px}
+.seg button{padding:5px 9px;border-radius:9px;font-size:11.5px;font-weight:700;color:var(--ink-2);white-space:nowrap}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.10)}
+[data-theme="dark"] .seg button.on{background:#22303F}
+#customdays{width:52px;border:0;border-bottom:1px solid var(--line);background:none;font-size:12px;
+  font-weight:700;color:var(--ink);padding:2px 0;text-align:right;font-family:"JetBrains Mono",monospace}
+#customdays:focus{outline:none;border-color:var(--accent)}
+.unit{font-size:11px;color:var(--muted);font-weight:700}
+.switch{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:700;color:var(--ink-2);
+  cursor:pointer;user-select:none}
+.switch input{position:absolute;opacity:0;width:0;height:0}
+.track{width:32px;height:19px;border-radius:999px;background:var(--seg);border:1px solid var(--line);
+  position:relative;transition:background .16s}
+.track::after{content:"";position:absolute;top:2px;left:2px;width:13px;height:13px;border-radius:50%;
+  background:var(--card);box-shadow:0 1px 2px rgba(0,0,0,.2);transition:transform .16s}
+.switch input:checked + .track{background:var(--accent-2);border-color:var(--accent-2)}
+.switch input:checked + .track::after{transform:translateX(13px);background:#fff}
+
+.filters{display:flex;gap:5px;margin-top:11px;overflow-x:auto;padding-bottom:1px;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.filters.fade{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 26px),rgba(0,0,0,0));
+  mask-image:linear-gradient(90deg,#000 calc(100% - 26px),rgba(0,0,0,0))}
+.filters::-webkit-scrollbar{display:none}
+.filters .chip{flex:0 0 auto}
+
+/* ── 배너 ───────────────────────── */
+.banner{margin:0 0 12px;padding:10px 12px;border-radius:14px;border:1px solid var(--line);
+  background:var(--card);font-size:12.5px;color:var(--ink-2);box-shadow:var(--shadow)}
+.banner b{color:var(--ink)}
+.banner.warn{border-color:rgba(168,65,47,.3);background:var(--warn-soft);color:var(--warn)}
+.banner.ok{border-color:rgba(14,124,102,.3);color:var(--teal)}
+.banner .bh{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.banner .x{color:var(--muted);font-size:14px;line-height:1}
+
+/* ── 결과 ───────────────────────── */
+.result-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:4px 3px 8px}
+.result-head h2{margin:0;font-size:13px;font-weight:800;letter-spacing:-.2px}
+.result-head .meta{font-size:11px;color:var(--muted);font-weight:600}
+#list{list-style:none;margin:0;padding:0;display:grid;gap:9px;align-items:start}
+@media(min-width:660px){#list{grid-template-columns:1fr 1fr}}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow);
+  padding:12px 13px 11px;position:relative;overflow:hidden}
+.card.best{border-color:var(--accent-2)}
+.card.best::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent-2)}
+.row{display:grid;grid-template-columns:26px 1fr auto;gap:9px;align-items:start}
+.rk{font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:700;color:var(--muted);
+  padding-top:2px;letter-spacing:0}
+.card.best .rk{color:var(--accent)}
+.who{min-width:0}
+.bank{display:flex;align-items:center;gap:5px;font-size:12.5px;font-weight:800;color:var(--accent);
+  letter-spacing:-.015em;line-height:1.3}
+.bank .bn{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pname{font-size:14px;font-weight:750;letter-spacing:-.3px;line-height:1.25;margin-top:3px}
+figcaption,.amt-big{text-align:right;white-space:nowrap}
+.rate{font-size:25px;font-weight:700;line-height:1;display:block}
+.rpair.big{gap:5px}
+.rpair.big .al{font-size:13px}
+.rpair.big .al .pc{font-size:9px}
+.rpair.big .ar{font-size:11px}
+.rate .pct{font-size:13px;font-weight:600;margin-left:1px}
+.rate-cap{display:block;font-size:10px;font-weight:700;color:var(--muted);margin-top:3px;letter-spacing:.02em}
+.rate-cap .eq{color:var(--teal);font-weight:700;margin-left:3px}
+.interest{display:block;font-size:12px;font-weight:700;color:var(--teal);margin-top:3px}
+.interest .lbl{color:var(--muted);font-weight:600;font-size:10px;margin-right:3px}
+.alt{display:block;margin-top:5px;padding-top:4px;border-top:1px solid var(--line-2);
+  font-size:11px;font-weight:600;color:var(--ink-2);letter-spacing:-.02em}
+.alt i{font-style:normal;font-weight:700;color:var(--muted);margin-right:3px}
+.alt .pc{font-size:10px;margin-left:.5px;color:var(--muted)}
+.alt .amt{color:var(--ink);font-weight:700}
+@media(max-width:370px){
+  .alt{font-size:10.5px}
+  .rate{font-size:22px}
+  .bank{font-size:12px}
+  .rpair.big{gap:4px}
+  .rpair.big .al{font-size:11.5px}
+  .rpair.big .al .pc{font-size:9px}
+  .rpair.big .ar{font-size:9.5px}
+}
+
+/* ── 순위 리스트 뷰 ─────────────── */
+#list.ranked{grid-template-columns:1fr;gap:7px}
+.rrow{background:var(--card);border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow);
+  position:relative;overflow:hidden}
+.rrow.best{border-color:var(--accent-2)}
+.rrow.best::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent-2)}
+.ri{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:8px;align-items:start;
+  padding:10px 11px 8px 12px;cursor:pointer}
+.rk{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--bg-2);
+  color:var(--ink-2);font-family:"JetBrains Mono",monospace;font-size:11.5px;font-weight:700;flex:0 0 auto;
+  margin-top:1px}
+.rrow.best .rk{background:var(--accent);color:#fff}
+[data-theme="dark"] .rrow.best .rk{color:#14100A}
+.rwho{min-width:0}
+.rbank{display:flex;align-items:center;gap:5px;font-size:12.5px;font-weight:800;color:var(--accent);
+  letter-spacing:-.015em;line-height:1.3}
+.rbank .bn{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rname{font-size:13px;font-weight:750;letter-spacing:-.3px;line-height:1.25;margin-top:2px;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rrate{text-align:right;white-space:nowrap}
+/* 오른쪽 금리: 세전 → 세후(실효)를 가로 한 줄로 — 작고 연한 보조금리 + 화살표 + 큰 기준금리 */
+.rpair{display:flex;align-items:baseline;justify-content:flex-end;gap:4px;white-space:nowrap}
+.rpair .al{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-size:11px;font-weight:600;
+  line-height:1;letter-spacing:-.02em;color:var(--muted);font-variant-numeric:tabular-nums}
+.rpair .al .pc{font-size:8.5px;font-weight:600;margin-left:.5px}
+.rpair .ar{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-size:10px;font-weight:700;
+  line-height:1;color:var(--muted);opacity:.75;letter-spacing:0}
+.rpair b{font-family:"JetBrains Mono",monospace;font-size:17.5px;font-weight:700;
+  line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.rpair b .pc{font-size:10px;font-weight:600;margin-left:1px}
+.rrate .bl{display:block;font-size:9.5px;font-weight:700;color:var(--muted);margin-top:3.5px;
+  letter-spacing:-.005em}
+.rr-chev{color:var(--muted);font-size:11px;line-height:1;transition:transform .16s;margin-left:auto;
+  align-self:flex-end;padding-bottom:1px}
+.rrow.open .rr-chev{transform:rotate(90deg)}
+.rfoot{display:flex;flex-wrap:wrap;align-items:center;gap:4px 5px;padding:0 11px 9px 46px}
+.rint{display:block;margin-top:4px;font-family:"JetBrains Mono",monospace;font-size:10.5px;font-weight:700;
+  color:var(--teal);letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.3}
+.rint b{font-weight:700;white-space:nowrap}
+.rint b + b:before{content:"·";color:var(--muted);font-weight:600;margin:0 3px}
+.rint i{font-style:normal;font-family:Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;
+  font-weight:600;color:var(--muted);margin-right:3px;font-size:10px}
+.rrow .detail{margin:0 12px 11px;padding-top:9px}
+.rrow.open .detail{display:block}
+@media(max-width:370px){
+  .ri{grid-template-columns:24px minmax(0,1fr) auto 10px;gap:7px;padding:9px 10px 7px 11px}
+  .rk{width:24px;height:24px;font-size:11px;border-radius:7px}
+  .rname{font-size:12.5px}
+  .rbank{font-size:12px}
+  .rpair{gap:3px}
+  .rpair b{font-size:16.5px}
+  .rpair .al{font-size:10.5px}
+  .rpair .al .pc{font-size:8px}
+  .rpair .ar{font-size:9px}
+  .rrate .bl{font-size:9px;margin-top:3px}
+  .rfoot{padding:0 10px 8px 41px}
+  .rint{font-size:10px}
+}
+/* 320px대: 오른쪽 금리가 가로로 들어오느라 이름칸이 좁아짐 — '· 월 …'이 줄머리에 매달리지 않게 라벨과 금액을 나눠 둔다 */
+@media(max-width:350px){
+  .rint i{display:block;margin:0 0 1px}
+}
+
+/* ── 1위 BEST·2위 대비 차이 ─────── */
+.besttag{display:inline-flex;align-items:center;flex:0 0 auto;
+  font-family:"Barlow Condensed",Pretendard,-apple-system,sans-serif;
+  font-size:9.5px;font-weight:800;line-height:1;letter-spacing:.13em;
+  padding:3px 5px 2.5px 6px;border-radius:5px;color:#2A1C03;text-indent:.13em;
+  background:linear-gradient(180deg,#FBE7A8 0%,#EDC46A 46%,#CF9C34 100%);
+  box-shadow:0 1px 2px rgba(143,101,22,.30),inset 0 1px 0 rgba(255,255,255,.6)}
+[data-theme="dark"] .besttag{color:#1A1203;
+  background:linear-gradient(180deg,#FFEDBC 0%,#F0C97A 46%,#D9A83E 100%);
+  box-shadow:0 1px 3px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.45)}
+.gap{display:inline-flex;align-items:center;gap:3px;flex:0 0 auto;white-space:nowrap;
+  font-size:10px;font-weight:700;line-height:1.2;padding:3px 7px;border-radius:6px;letter-spacing:-.01em;
+  color:var(--accent);background:var(--accent-soft);border:1px solid rgba(185,137,47,.40)}
+.gap b{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-weight:700;font-size:10.5px;
+  font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+@media(max-width:370px){
+  .besttag{font-size:9px;padding:2.5px 4px 2px 5px}
+  .gap{font-size:9.5px;padding:2.5px 6px}
+  .gap b{font-size:10px}
+}
+
+.strip{display:flex;gap:2px;height:7px;margin:11px 0 5px;border-radius:4px;overflow:hidden}
+.strip i{display:block;height:100%;min-width:2px}
+.legend{font-size:11px;color:var(--ink-2);line-height:1.4;font-weight:600}
+.legend .mono{font-weight:700;color:var(--ink)}
+.badges{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.bd{font-size:10px;font-weight:700;padding:3px 7px;border-radius:6px;border:1px solid var(--line);
+  color:var(--ink-2);background:transparent;letter-spacing:.01em}
+.bd.pay{color:var(--ink)}
+.bd.safe{color:var(--teal);border-color:rgba(14,124,102,.25)}
+.bd.warn{color:var(--warn);border-color:rgba(168,65,47,.28)}
+.bd.gold{color:var(--accent);border-color:var(--accent-2);background:var(--accent-soft)}
+.more{display:flex;align-items:center;gap:4px;margin-top:8px;font-size:11px;font-weight:700;color:var(--muted)}
+.more .ar{transition:transform .16s;display:inline-block}
+.card.open .more .ar{transform:rotate(90deg)}
+
+.detail{display:none;margin-top:9px;padding-top:10px;border-top:1px dashed var(--line);font-size:12.5px}
+.card.open .detail{display:block}
+table.tiers{width:100%;border-collapse:collapse;margin:0 0 8px;font-size:11px;table-layout:fixed}
+table.tiers th{font-size:9.5px;font-weight:700;color:var(--muted);text-align:right;padding:0 0 4px;letter-spacing:0}
+table.tiers th:first-child{text-align:left}
+table.tiers th.th-net{color:var(--teal)}
+table.tiers td{padding:3px 0;border-top:1px solid var(--line-2);text-align:right;color:var(--ink-2);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+table.tiers td:first-child{text-align:left}
+table.tiers td.n{font-family:"JetBrains Mono",monospace;font-weight:600;color:var(--ink)}
+table.tiers td.net{font-family:"JetBrains Mono",monospace;font-weight:700;color:var(--teal)}
+table.tiers col.c1{width:37%}table.tiers col.c2{width:19%}
+table.tiers col.c3{width:22%}table.tiers col.c4{width:22%}
+.eff-pair{display:grid;gap:3px;margin:0 0 10px;padding:7px 9px;border-radius:9px;background:var(--bg-2);font-size:11px}
+.eff-pair .ep{display:flex;align-items:baseline;gap:5px}
+.eff-pair .ep-l{width:56px;flex:0 0 auto;font-weight:700;color:var(--muted);font-size:10px}
+.eff-pair .ep b{font-family:"JetBrains Mono",monospace;font-weight:700;color:var(--ink)}
+.eff-pair .ep.net b{color:var(--teal)}
+.eff-pair .ep .ep-a{margin-left:auto}
+.kv{display:grid;grid-template-columns:58px 1fr;gap:6px 8px;font-size:12px;color:var(--ink-2);line-height:1.45}
+.kv dt{color:var(--muted);font-weight:700;font-size:10.5px;padding-top:1px}
+.kv dd{margin:0}
+.kv dd b{color:var(--ink);font-weight:700}
+.note{margin-top:9px;padding:8px 9px;border-radius:10px;background:var(--warn-soft);
+  color:var(--warn);font-size:11.5px;line-height:1.45;font-weight:600}
+.note.info{background:var(--accent-soft);color:var(--accent)}
+.src{display:inline-block;margin-top:8px;font-size:11px;font-weight:700}
+
+/* ── 참고 ───────────────────────── */
+.refs{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+.refs summary{list-style:none;font-size:12px;font-weight:700;color:var(--muted);cursor:pointer;
+  display:flex;justify-content:space-between;align-items:center}
+.refs summary::-webkit-details-marker{display:none}
+.refs .rlist{margin-top:9px;display:grid;gap:7px}
+.refs .rcard{border:1px dashed var(--line);border-radius:13px;padding:9px 11px;background:transparent;
+  display:flex;justify-content:space-between;gap:10px;align-items:center}
+.refs .rcard .rn{font-size:12px;font-weight:700}
+.refs .rcard .rb{font-size:10.5px;color:var(--muted);font-weight:600;margin-top:1px}
+.refs .rcard .rr{font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:700;color:var(--muted);text-align:right}
+footer{margin-top:16px;padding:0 3px;font-size:10.5px;line-height:1.6;color:var(--muted);font-weight:600}
+footer b{color:var(--ink-2)}
+.empty{text-align:center;color:var(--muted);font-size:12.5px;padding:22px 10px;font-weight:600}
+.more-wrap{margin:9px 0 0}
+.morebtn{width:100%;padding:9px 12px;border-radius:12px;border:1px dashed var(--line);
+  background:var(--card);box-shadow:var(--shadow);font-size:11.5px;font-weight:700;color:var(--ink-2);
+  display:flex;align-items:center;justify-content:center;gap:6px;letter-spacing:-.01em}
+.morebtn .arw{color:var(--muted);font-size:10px;line-height:1}
+
+/* 넓은 화면에서는 순위 리스트도 두 칸으로 — 한 줄이 너무 길어 보이지 않게 */
+@media(min-width:980px){
+  #list.ranked{grid-template-columns:1fr 1fr;gap:9px}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <div class="mark">🏦</div>
+    <div>
+      <h1>파킹통장 금리판</h1>
+      <p class="sub" id="subline">저축은행 15종 · 세전 → 세후 실효금리 계산</p>
+    </div>
+  </div>
+  <div class="tools">
+    <button class="icon-btn" id="themeBtn" aria-label="다크 모드 전환">☾</button>
+  </div>
+</header>
+
+<section class="board">
+  <div class="board-head">
+    <span class="bh-basis">세전 연이율</span><span class="dot"></span>
+    <span id="verified">2026-12-05 공식 상품공시</span><span class="dot"></span>
+    <span id="lastcheck">기준일 고정</span>
+  </div>
+
+  <div class="amount">
+    <label for="amt">예치금액</label>
+    <div class="amt-line">
+      <input id="amt" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="예치금액(원)">
+      <span class="won">원</span>
+    </div>
+    <div class="chips" id="amtChips"></div>
+  </div>
+
+  <div class="controls">
+    <div class="ctl">
+      <span class="ctl-label">기간</span>
+      <div class="seg" id="termSeg"></div>
+      <input id="customdays" inputmode="numeric" aria-label="일수" hidden><span class="unit" id="unit" hidden>일</span>
+    </div>
+    <div class="ctl">
+      <span class="ctl-label">세금</span>
+      <div class="seg" id="taxSeg"></div>
+    </div>
+    <label class="switch" for="bonusBox">
+      <input type="checkbox" id="bonusBox"><span class="track"></span><span>우대금리 포함</span>
+    </label>
+    <div class="ctl ctl-view">
+      <span class="ctl-label">보기</span>
+      <div class="seg" id="viewSeg"></div>
+    </div>
+  </div>
+
+  <div class="filters" id="filters"></div>
+</section>
+
+<div class="banner" id="staticNote">
+  <b>2026-12-05 공식 상품공시</b> 기준 고정 판이에요. 실시간 조회 없이 바로 계산되고, 이후 금리는 가입 전 은행 앱·홈페이지에서 다시 확인하세요.
+</div>
+<div id="notice" hidden></div>
+
+<section>
+  <div class="result-head">
+    <h2 id="resTitle">실효금리 순</h2>
+    <span class="meta" id="resMeta"></span>
+  </div>
+  <ol id="list"></ol>
+  <div class="more-wrap" id="moreWrap" hidden>
+    <button class="morebtn" id="moreBtn"></button>
+  </div>
+</section>
+
+<details class="refs" id="refs">
+  <summary><span>참고 · 개인 가입 불가 상품</span><span>＋</span></summary>
+  <div class="rlist" id="refList"></div>
+</details>
+
+<footer>
+  위 <b>보기</b>에서 <b>순위 리스트</b>와 <b>상세 카드</b>를 바꿔 볼 수 있어요. 리스트에서 행을 누르면 구간별 계산·지급일·공식 링크가 펼쳐져요.<br>
+  기본으로는 <b>상위 5위</b>까지만 보여 주고, 목록 아래 <b>전체 보기</b>를 누르면 그때 고른 조건의 모든 상품이 펼쳐져요.<br>
+  1등에는 <b>BEST</b> 배지를, 그 아래에는 <b>바로 다음 순위와의 월 예상 이자 차이</b>를 적었어요. 지금 고른 세금 기준·필터로 계산하므로 조건을 바꾸면 차이도 함께 바뀌어요.<br>
+  실효금리가 같으면 <b>동순위</b>로 매기고, 같은 순위 안에서는 세전·세후가 더 높은 쪽을 위에 두었어요.<br>
+  <b>금리는 세전 연이율</b>이고, 이자 계산은 예치 기간 동안 잔액이 그대로 유지된다고 보고 단리를 365일 기준으로 나눈 값이에요.
+  카드 오른쪽에 <b>작은 보조금리 → 큰 숫자(지금 고른 기준)</b>를 가로로 나란히 적고, 그 아래 <b>세전 → 세후 실효</b>처럼 어느 쪽에서 어느 쪽으로 바뀐 값인지 밝혀 두었어요. 세후는 이자소득세 15.4%(소득세 14% + 지방소득세 1.4%)를 뺀 값이에요.
+  실제 상품은 결산일·원금 가산 방식에 따라 몇 천 원 차이가 날 수 있어요.
+  <br>금리·한도는 <b>2026-12-05 각 저축은행 공식 상품공시</b>를 직접 확인한 값이며, 금리 비교 사이트의 표시값은 대조용으로만 참고했어요.
+  가입 전 해당 은행 앱·홈페이지에서 그날의 금리를 꼭 다시 확인하세요.
+</footer>
+
+<script id="ratesData" type="application/json">{
+  "verified_on": "2026-12-05",
+  "basis": "세전 연이율 · 2026-12-05 각 저축은행 공식 상품공시 확인",
+  "products": [
+    {
+      "id": "woori",
+      "bank": "우리금융저축은행",
+      "name": "첫번째 저축예금",
+      "tag": "비대면",
+      "top": 3.5,
+      "tiers": [
+        {
+          "upto": 200000000,
+          "rate": 3.5
+        },
+        {
+          "upto": null,
+          "rate": 1.1
+        }
+      ],
+      "whole": false,
+      "bonus": null,
+      "pay_cycle": "quarterly",
+      "anytime": false,
+      "settle": "3·6·9·12월 마지막 월 셋째 주 토요일 결산 → 다음 날 원금 가산",
+      "target": "개인 (1인 1계좌)",
+      "taxfree": true,
+      "note": "2억원까지 3.50%, 초과분은 1.10%.",
+      "bb_rate": 3.5,
+      "bb_names": [
+        "첫번째저축예금_비대면",
+        "첫번째 저축예금"
+      ],
+      "source": "https://www.woorisavingsbank.com/product/deposite/view.do?prdSn=317"
+    },
+    {
+      "id": "acuon",
+      "bank": "애큐온저축은행",
+      "name": "고수익자유예금",
+      "tag": "",
+      "top": 3.5,
+      "tiers": [
+        {
+          "upto": null,
+          "rate": 3.5
+        }
+      ],
+      "whole": false,
+      "bonus": null,
+      "pay_cycle": "quarterly",
+      "anytime": false,
+      "settle": "3·6·9·12월 셋째 금요일 결산 → 세금 공제 후 원금 가산",
+      "target": "개인·개인사업자·법인 (1인 1계좌)",
+      "taxfree": false,
+      "note": "한도 없이 전액 3.50%. 비과세 불가, 예금자보호 1억원.",
+      "bb_rate": 3.5,
+      "bb_names": [
+        "고수익자유예금"
+      ],
+      "source": "https://www.acuonsb.co.kr/"
+    },
+    {
+      "id": "jt",
+      "bank": "JT저축은행",
+      "name": "JT점프업 II 저축예금",
+      "tag": "비대면",
+      "top": 3.5,
+      "tiers": [
+        {
+          "upto": 50000000,
+          "rate": 3.5
+        },
+        {
+          "upto": 100000000,
+          "rate": 2.75
+        },
+        {
+          "upto": null,
+          "rate": 0.5
+        }
+      ],
+      "whole": false,
+      "bonus": null,
+      "pay_cycle": "monthly",
+      "anytime": false,
+      "settle": "매월 세 번째 토요일까지 계산분 → 다음 날 원금 가산",
+      "target": "개인 (1인 1계좌)",
+      "taxfree": null,
+      "note": "5천만원까지만 3.50%. 5천만~1억 2.75%, 1억 초과 0.50%.",
+      "bb_rate": 3.5,
+      "bb_names": [
+        "점프업2 저축예금_비대면",
+        "JT점프업 II 저축예금"
+      ],
+      "source": "https://jt-bank.co.kr/deposit/DEP0501.view"
+    },
+    {
+      "id": "daishin",
+      "bank": "대신저축은행",
+      "name": "더드리고입출금통장",
+      "tag": "모바일",
+      "top": 3.4,
+      "tiers": [
+        {
+          "upto": 200000000,
+          "rate": 3.4
+        },
+        {
+          "upto": null,
+          "rate": 0.1
+        }
+      ],
+      "whole": false,
+      "bonus": null,
+      "pay_cycle": "monthly",
+      "anytime": false,
+      "settle": "매월 셋째 주 월요일 원금 가산",
+      "target": "개인 · 모바일 전용 · 만 19세 이상",
+      "taxfree": null,
+      "note": "2026-12-05 현재 온라인 서비스·예금상품 판매 일시 중단 공지 게시 중. 가입 전 앱에서 확인.",
+      "bb_rate": 3.4,
+      "bb_names": [
+        "더드리고 입출금통장",
+        "더드리고입출금통장"
+      ],
+      "source": "https://bank.daishin.com/",
+      "tone": "warn"
+    },
+    {
+      "id": "ygr_premium",
+      "bank": "예가람저축은행",
+      "name": "The프리미엄 멤버십 파킹통장",
+      "tag": "",
+      "top": 3.31,
+      "tiers": [
+        {
+          "upto": 200000000,
+          "rate": 3.31
+        },
+        {
+          "upto": 300000000,
+          "rate": 3.3
+        },
+        {
+          "upto": null,
+          "rate": 3.2
+        }
+      ],
+      "whole": false,
+      "bonus": null,
+      "pay_cycle": "quarterly",
+      "anytime": true,
+      "settle": "매 분기 셋째 주 토요일 결산 → 익일 원금 가산 (비대면 수시 요청 가능)",
+      "target": "개인 (비거주 외국인 제외)",
+      "taxfree": null,
+      "note": "2억원 미만 잔액 전체 3.31%. 2억~3억 3.30%, 3억 이상 3.20%. 비대면 앱에서 수시(매일) 이자 지급 요청 가능.",
+      "bb_rate": 3.31,
+      "bb_names": [
+        "The프리미엄 멤버십 파킹통장"
+      ],
+      "source": "https://www.yegaramsb.co.kr/deposit/product.frm"
+    },
+    {
+      "id": "ygr_erun",
+      "bank": "예가람저축은행",
+      "name": "E-RUN플러스 파킹통장",
+      "tag": "비대면",
+      "top": 3.2,
+      "tiers": [
+        {
+          "upto": 50000000,
+          "rate": 3.2
+        },
+        {
+          "upto": null,
+          "rate": 2.7
+        }
+      ],
+      "whole": false,
+      "bonus": {
+        "add": 0.3,
+        "upto": 50000000,
+        "label": "우대 3항목(첫거래·자동이체·체크카드) 각 0.10%p"
+      },
+      "pay_cycle": "quarterly",
+      "anytime": true,
+      "settle": "매 분기 셋째 주 토요일 결산 → 익일 원금 가산 (비대면 수시 요청 가능)",
+      "target": "개인 · 모바일 전용",
+      "taxfree": null,
+      "note": "우대 3항목을 모두 채우면 5천만원 이하분이 최대 3.50%. 초과분은 우대 없이 2.70%. 비대면 앱에서 수시(매일) 이자 지급 요청 가능.",
+      "bb_rate": 3.2,
+      "bb_names": [
+        "E-RUN플러스 파킹통장(비대면)",
+        "E-RUN플러스 파킹통장"
+      ],
+      "source": "https://www.yegaramsb.co.kr/deposit/product.frm"
+    },
+    {
+      "id": "kiwoom",
+      "bank": "키움저축은행",
+      "name": "더 키움 플러스 파킹통장",
+      "tag": "모바일",
+      "top": 3.3,
+      "tiers": [
+        {
+          "upto": 200000000,
+          "rate": 3.3
+        },
+        {
+          "upto": null,
+          "rate": 2.0
+        }
+      ],
+      "whole": false,
+      "bonus": {
+        "add": 0.1,
+        "upto": 200000000,
+        "label": "첫거래"
+      },
+      "pay_cycle": "quarterly",
+      "anytime": true,
+      "settle": "3·6·9·12월 셋째 주 일요일 결산 또는 비대면 수시 요청",
+      "target": "개인 (1인 1계좌) · 모바일 전용",
+      "taxfree": null,
+      "note": "첫거래면 2억원까지 3.40%. 초과분은 2.00%.",
+      "bb_rate": 3.3,
+      "bb_names": [
+        "더 키움 플러스 파킹통장"
+      ],
+      "source": "https://www.kiwoombank.com/"
+    },
+    {
+      "id": "kiwoomyes",
+      "bank": "키움예스저축은행",
+      "name": "예스파킹통장",
+      "tag": "",
+      "top": 3.3,
+      "tiers": [
+        {
+          "upto": 30000000,
+          "rate": 0.5
+        },
+        {
+          "upto": 50000000,
+          "rate": 2.0
+        },
+        {
+          "upto": 100000000,
+          "rate": 2.4
+        },
+        {
+          "upto": null,
+          "rate": 3.3
+        }
+      ],
+      "whole": true,
+      "bonus": null,
+      "pay_cycle": "quarterly",
+      "anytime": true,
+      "settle": "매 분기 마지막 월 셋째 주 토요일 익일 (또는 비대면 수시 요청)",
+      "target": "개인 · 만 19세 이상 내국인",
+      "taxfree": null,
+      "note": "특이 구조 — 잔액이 1억원을 넘으면 잔액 전체에 3.30%. 1억원 이하면 3천만 이하 0.50%, 5천만 이하 2.00%, 1억 이하 2.40%(구간별 전액 적용). 12/4 공지로 2026-12-07 금리 변경 예고 — 변경 후 재확인 필요.",
+      "legend": "1억원 초과 → 잔액 전체 <span class=\"mono\">3.30%<\/span> · 1억원 이하는 최대 2.40%",
+      "bb_rate": 3.3,
+      "bb_names": [
+        "예스파킹통장"
+      ],
+      "source": "https://kiwoomyes.ibs.fsb.or.kr/ProdList_001.act?rnum=48",
+      "tone": "warn"
+    },
+    {
+      "id": "db_mdream",
+      "bank": "DB저축은행",
+      "name": "M-DreamBig 보통예금",
+      "tag": "모바일",
+      "top": 3.3,
+      "tiers": [
+        {
+          "upto": 200000000,
+          "rate": 3.3
+        },
+        {
+          "upto": 1000000000,
+          "rate": 1.5
+        },
+        {
+          "upto": null,
+          "rate": 0.5
+        }
+      ],
+      "whole": false,
+      "bonus": null,
+      "pay_cycle": "monthly",
+      "anytime": false,
+      "settle": "매월 세 번째 일요일 직전 영업일 결산 → 다음 날 지급",
+      "target": "만 19세 이상 개인 · 모바일 앱",
+      "taxfree": null,
+      "note": "2억원까지 3.30%. 2억~10억 1.50%, 10억 초과 0.50%.",
+      "bb_rate": 3.3,
+      "bb_names": [
+        "M-DreamBig 보통예금"
+      ],
+      "source": "https://www.idbsb.com/itb/main"
+    },
+    {
+      "id": "db_happy",
+      "bank": "DB저축은행",
+      "name": "DB행복파킹통장",
+      "tag": "모바일",
+      "top": 5.0,
+      "tiers": [
+        {
+          "upto": 3000000,
+          "rate": 5.0
+        },
+        {
+          "upto": 30000000,
+          "rate": 3.0
+        },
+        {
+          "upto": null,
+          "rate": 2.5
+        }
+      ],
+      "whole": false,
+      "bonus": null,
+      "bonus_required": true,
+      "pay_cycle": "monthly",
+      "anytime": false,
+      "settle": "매월 세 번째 일요일 직전 영업일 결산 → 다음 날 원금 가산",
+      "target": "만 19세 이상 개인 · 모바일 앱",
+      "taxfree": null,
+      "note": "표시 금리는 우대조건을 채웠을 때의 최대 금리. 기본금리는 3.00%이므로 우대조건을 못 채우면 5.00%가 붙지 않음.",
+      "bb_rate": 3.0,
+      "bb_names": [
+        "DB행복파킹통장"
+      ],
+      "source": "https://www.idbsb.com/itb/main"
+    },
+    {
+      "id": "shinhan",
+      "bank": "신한저축은행",
+      "name": "참신한파킹통장",
+      "tag": "모바일",
+      "top": 3.2,
+      "tiers": [
+        {
+          "upto": 100000000,
+          "rate": 3.2
+        },
+        {
+          "upto": 1000000000,
+          "rate": 2.7
+        },
+        {
+          "upto": null,
+          "rate": 2.2
+        }
+      ],
+      "whole": false,
+      "bonus": null,
+      "pay_cycle": "monthly",
+      "anytime": false,
+      "settle": "매월 3일 결산 → 익일(4일) 원금 합산",
+      "target": "만 19세 이상 개인 · 모바일 전용",
+      "taxfree": null,
+      "note": "1억원까지 3.20%. 1억~10억 2.70%, 10억 초과 2.20%.",
+      "bb_rate": 3.2,
+      "bb_names": [
+        "참신한파킹통장"
+      ],
+      "source": "https://nweb.shinhansavings.com/PD_0170"
+    },
+    {
+      "id": "ibk",
+      "bank": "IBK저축은행",
+      "name": "IBKSB e-파킹통장",
+      "tag": "비대면",
+      "top": 3.2,
+      "tiers": [
+        {
+          "upto": 300000000,
+          "rate": 3.2
+        },
+        {
+          "upto": 1000000000,
+          "rate": 1.5
+        },
+        {
+          "upto": null,
+          "rate": 0.1
+        }
+      ],
+      "whole": false,
+      "bonus": null,
+      "pay_cycle": "quarterly",
+      "anytime": false,
+      "settle": "매 분기 마지막 월 셋째 주 토요일 결산 → 익일 원금 가산",
+      "target": "만 19세 이상 개인 · 비대면 전용",
+      "taxfree": null,
+      "note": "현행 판매 상품. 2026-09 출시된 'e-파킹통장 프로'(2억 3.50%)는 현재 판매 목록에 없음.",
+      "bb_rate": 3.2,
+      "bb_names": [
+        "IBKSB e-파킹통장"
+      ],
+      "source": "https://www.ibksb.co.kr/dep0201001b?id=12"
+    },
+    {
+      "id": "daol",
+      "bank": "다올저축은행",
+      "name": "Fi 쌈짓돈Ⅲ 통장",
+      "tag": "",
+      "top": 5.0,
+      "tiers": [
+        {
+          "upto": 1000000,
+          "rate": 5.0
+        },
+        {
+          "upto": 50000000,
+          "rate": 3.5
+        },
+        {
+          "upto": null,
+          "rate": 2.5
+        }
+      ],
+      "whole": false,
+      "bonus": null,
+      "pay_cycle": "monthly",
+      "anytime": false,
+      "settle": "매월 셋째 주 토요일 결산 → 익일 원금 가산",
+      "target": "개인 (1인 1계좌)",
+      "taxfree": null,
+      "note": "10/23 금리 변경으로 500만~5천만원 구간이 3.50%로 인상.",
+      "bb_rate": 5.0,
+      "bb_names": [
+        "Fi 쌈짓돈Ⅲ 통장",
+        "Fi 쌈짓돈3 통장"
+      ],
+      "source": "https://www.daolsb.com/deposit/goods.do?gds_cd=DC215"
+    },
+    {
+      "id": "hb",
+      "bank": "HB저축은행",
+      "name": "HB하루플러스통장",
+      "tag": "APP",
+      "top": 5.0,
+      "tiers": [
+        {
+          "upto": 1000000,
+          "rate": 5.0
+        },
+        {
+          "upto": 10000000,
+          "rate": 4.0
+        },
+        {
+          "upto": 50000000,
+          "rate": 3.0
+        },
+        {
+          "upto": null,
+          "rate": 3.0
+        }
+      ],
+      "whole": false,
+      "bonus": {
+        "add": 0.2,
+        "upto": 1000000,
+        "label": "첫거래"
+      },
+      "pay_cycle": "quarterly",
+      "anytime": false,
+      "settle": "3·6·9·12월 셋째 주 토요일 결산 → 익일 원금 가산",
+      "target": "만 19세 이상 개인 · APP 전용",
+      "taxfree": null,
+      "note": "11/28부터 5천만원 초과분이 2.50%→3.00%. 12/4 변경 공지는 정기예금·회전정기예금 건으로 하루플러스와 무관.",
+      "bb_rate": 5.0,
+      "bb_names": [
+        "HB하루플러스통장"
+      ],
+      "source": "https://www.hbsb.co.kr/deposit/haru-plus"
+    },
+    {
+      "id": "charm",
+      "bank": "참저축은행",
+      "name": "파킹통장 (비대면 전용)",
+      "tag": "비대면",
+      "top": 4.5,
+      "tiers": [
+        {
+          "upto": 1000000,
+          "rate": 4.5
+        },
+        {
+          "upto": 5000000,
+          "rate": 3.5
+        },
+        {
+          "upto": null,
+          "rate": 0.1
+        }
+      ],
+      "whole": false,
+      "bonus": null,
+      "pay_cycle": "quarterly",
+      "anytime": false,
+      "settle": "3·6·9·12월 셋째 주 토요일 계산 → 익일 원금 합산",
+      "target": "만 19세 이상 개인 · 외국인 불가",
+      "taxfree": null,
+      "note": "보통예금(파킹통장) 상품. 참저축은행의 일반 보통예금은 0.10%로 다른 상품.",
+      "bb_rate": 4.5,
+      "bb_names": [
+        "보통예금(파킹통장)",
+        "파킹통장(비대면 전용상품)"
+      ],
+      "source": "https://www.charmbank.co.kr/gdm/productInfo1600"
+    },
+    {
+      "id": "ok_viz",
+      "bank": "OK저축은행",
+      "name": "OK대박통장 비즈플러스",
+      "tag": "",
+      "top": 3.5,
+      "tiers": [
+        {
+          "upto": null,
+          "rate": 3.5
+        }
+      ],
+      "whole": false,
+      "bonus": null,
+      "pay_cycle": "monthly",
+      "anytime": false,
+      "settle": "매월 셋째 주 토요일 다음 날, 해지 시",
+      "target": "부보금융기관 전용",
+      "taxfree": null,
+      "note": "부보금융기관 전용 상품으로 개인은 가입할 수 없고 예금자보호 대상도 아님.",
+      "bb_rate": 3.5,
+      "bb_names": [
+        "OK대박통장 비즈플러스"
+      ],
+      "source": "https://www.oksavingsbank.com/#/gdsDepsFrdmDtl?depsGdsSqno=1329",
+      "personal": false,
+      "block_reason": "부보금융기관 전용 · 개인 가입 불가",
+      "tone": "warn"
+    },
+    {
+      "id": "kyobosbi",
+      "bank": "교보SBI저축은행",
+      "name": "아이통장",
+      "tag": "",
+      "top": 3.2,
+      "tiers": [
+        {
+          "upto": 3000000,
+          "rate": 3.2
+        },
+        {
+          "upto": null,
+          "rate": 0.2
+        }
+      ],
+      "whole": false,
+      "bonus": null,
+      "pay_cycle": "monthly",
+      "anytime": false,
+      "settle": "매월 말일 결산 → 익월 1일 지급 (공식 페이지 확인 불가)",
+      "target": "19세 미만 미성년자 전용",
+      "taxfree": null,
+      "note": "미성년자 전용 상품. 2026-12-05 현재 교보SBI 공식 홈페이지가 504로 응답하지 않아 금감원 공시를 옮긴 2차 자료 기준이며, 가입 전 사이다뱅크 앱에서 재확인 필요.",
+      "bb_rate": 3.2,
+      "bb_names": [
+        "아이통장"
+      ],
+      "source": "https://www.kyobosbi.com/",
+      "personal": false,
+      "block_reason": "19세 미만 미성년자 전용",
+      "tone": "warn"
+    }
+  ]
+}</script>
+<script>
+(function(){
+"use strict";
+
+/* ── 자료 ─────────────────────────────────────────── */
+const DATA = JSON.parse(document.getElementById('ratesData').textContent);
+
+const TOP_N = 5;
+
+const K = {
+  amount:'parking.amount', term:'parking.term', days:'parking.customdays',
+  tax:'parking.tax', bonus:'parking.bonus', filter:'parking.filter',
+  view:'parking.view', theme:'parking.theme'
+};
+const ls = {
+  get(k, d){ try{ const v = localStorage.getItem(k); return v===null?d:v; }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem(k, v); }catch(e){} }
+};
+
+const AMOUNT_CHIPS = [10000000, 30000000, 50000000, 100000000, 200000000];
+const TERMS = [
+  {k:'1m', label:'1개월', days:30},
+  {k:'3m', label:'3개월', days:91},
+  {k:'6m', label:'6개월', days:182},
+  {k:'1y', label:'1년', days:365},
+  {k:'custom', label:'일수', days:0}
+];
+const TAXES = [
+  {k:'pre',  label:'세전', rate:0},
+  {k:'after',label:'세후 15.4%', rate:0.154},
+  {k:'free', label:'비과세', rate:0}
+];
+const TAX = 0.154;
+const FILTERS = [
+  {k:'all', label:'전체'},
+  {k:'monthly', label:'매월 지급'},
+  {k:'quarterly', label:'분기 지급'},
+  {k:'anytime', label:'수시 가능'},
+  {k:'plain', label:'우대조건 없음'}
+];
+const VIEWS = [
+  {k:'list', label:'▤ 순위 리스트'},
+  {k:'card', label:'▦ 상세 카드'}
+];
+
+/* 기본은 상위 5위까지만 — 페이지를 새로 열면 항상 5위부터 보여 준다 */
+let showAll = false;
+
+let state = {
+  amount: clampAmt(parseInt(ls.get(K.amount,'50000000'),10) || 50000000),
+  term: TERMS.some(t=>t.k===ls.get(K.term,'1y')) ? ls.get(K.term,'1y') : '1y',
+  days: Math.min(3650, Math.max(1, parseInt(ls.get(K.days,'90'),10) || 90)),
+  tax: TAXES.some(t=>t.k===ls.get(K.tax,'after')) ? ls.get(K.tax,'after') : 'after',
+  bonus: ls.get(K.bonus,'1') === '1',
+  filter: FILTERS.some(f=>f.k===ls.get(K.filter,'all')) ? ls.get(K.filter,'all') : 'all',
+  view: ls.get(K.view,'list') === 'card' ? 'card' : 'list'
+};
+
+const openSet = new Set((function(){ try{ return JSON.parse(sessionStorage.getItem('parking.open')||'[]'); }catch(e){ return []; } })());
+
+/* ── 숫자·글자 ────────────────────────────────────── */
+function clampAmt(n){ return Math.min(2000000000000, Math.max(0, n||0)); }
+function comma(n){ return Math.round(n).toLocaleString('ko-KR'); }
+function won(n){ return comma(n) + '원'; }
+function wan(n){
+  if (n >= 100000000){
+    const e = n / 100000000;
+    return (Math.abs(e - Math.round(e)) < 1e-9 ? Math.round(e) : e.toFixed(1).replace(/\.0$/,'')) + '억';
+  }
+  if (n >= 10000) return comma(n/10000) + '만';
+  return comma(n);
+}
+function rate2(r){ return r.toFixed(2); }
+function pct(r){ return rate2(r) + '%'; }
+
+/* ── 계산 ─────────────────────────────────────────── */
+function bandsOf(p, withBonus){
+  const out = p.tiers.map(t=>({upto:t.upto, rate:t.rate, bonus:false}));
+  if (withBonus && p.bonus){
+    out.push({upto: p.bonus.upto == null ? null : p.bonus.upto, rate: p.bonus.add, bonus:true});
+  }
+  return out;
+}
+
+function calc(p, principal, days, withBonus){
+  const rows = [];
+  if (principal > 0 && days > 0){
+    if (p.whole){
+      let tier = p.tiers[p.tiers.length-1];
+      for (const t of p.tiers){ if (t.upto === null || principal <= t.upto){ tier = t; break; } }
+      rows.push({from:0, to:principal, rate:tier.rate, bonus:false});
+    } else {
+      let prev = 0;
+      for (const t of p.tiers){
+        const cap = (t.upto == null) ? Infinity : t.upto;
+        const to = Math.min(principal, cap);
+        if (to > prev) rows.push({from:prev, to:to, rate:t.rate, bonus:false});
+        prev = cap;
+        if (prev >= principal) break;
+      }
+    }
+    if (withBonus && p.bonus && principal > 0){
+      const cap = (p.bonus.upto == null) ? principal : Math.min(principal, p.bonus.upto);
+      if (cap > 0) rows.push({from:0, to:cap, rate:p.bonus.add, bonus:true});
+    }
+  }
+  let gross = 0;
+  for (const r of rows){
+    r.interest = (r.to - r.from) * r.rate / 100 * days / 365;
+    gross += r.interest;
+  }
+  const eff = (principal > 0 && days > 0) ? gross / principal / (days/365) * 100 : 0;
+  return {rows, gross, eff};
+}
+
+function taxRateFor(p, mode){
+  if (mode === 'pre') return {rate:0, label:'세전'};
+  if (mode === 'free'){
+    if (p.taxfree === false) return {rate:0.154, label:'비과세 불가', fallback:true};
+    return {rate:0, label:'비과세'};
+  }
+  return {rate:0.154, label:'세후 15.4%'};
+}
+
+/* ── 그리기 ───────────────────────────────────────── */
+const el = id => document.getElementById(id);
+const isDark = () => document.documentElement.getAttribute('data-theme') === 'dark';
+
+function stripColors(){
+  return isDark()
+    ? {low:[52,66,90], high:[79,209,176]}
+    : {low:[176,184,194], high:[14,124,102]};
+}
+function bandColor(t){
+  const {low, high} = stripColors();
+  const x = Math.max(0, Math.min(1, (t - 0.1) / 4.9));
+  const mix = i => Math.round(low[i] + (high[i]-low[i]) * (x*x*(3-2*x)));
+  return `rgb(${mix(0)},${mix(1)},${mix(2)})`;
+}
+
+function renderChips(){
+  el('amtChips').innerHTML = AMOUNT_CHIPS.map(a=>{
+    const on = a === state.amount;
+    return `<button class="chip${on?' on':''}" data-amt="${a}">${wan(a)}</button>`;
+  }).join('');
+}
+
+function renderSegs(){
+  el('termSeg').innerHTML = TERMS.map(t=>
+    `<button class="${state.term===t.k?'on':''}" data-term="${t.k}">${t.label}</button>`).join('');
+  el('taxSeg').innerHTML = TAXES.map(t=>
+    `<button class="${state.tax===t.k?'on':''}" data-tax="${t.k}">${t.label}</button>`).join('');
+  const custom = state.term === 'custom';
+  el('customdays').hidden = !custom;
+  el('unit').hidden = !custom;
+  el('customdays').value = state.days;
+  el('filters').innerHTML = FILTERS.map(f=>
+    `<button class="chip${state.filter===f.k?' on':''}" data-filter="${f.k}">${f.label}</button>`).join('');
+  el('viewSeg').innerHTML = VIEWS.map(v=>
+    `<button class="${state.view===v.k?'on':''}" data-view="${v.k}">${v.label}</button>`).join('');
+  el('bonusBox').checked = state.bonus;
+  const f = el('filters');
+  f.classList.toggle('fade', f.scrollWidth > f.clientWidth + 2);
+}
+
+function passFilter(p){
+  if (p.personal === false) return false;
+  switch(state.filter){
+    case 'monthly': return p.pay_cycle === 'monthly';
+    case 'quarterly': return p.pay_cycle === 'quarterly';
+    case 'anytime': return !!p.anytime;
+    case 'plain': return !p.bonus && !p.bonus_required;
+    default: return true;
+  }
+}
+
+function daysNow(){
+  const t = TERMS.find(x=>x.k===state.term);
+  return state.term === 'custom' ? state.days : (t ? t.days : 365);
+}
+
+function legendOf(p){
+  if (p.legend) return p.legend;
+  if (p.tiers.length === 1 && p.tiers[0].upto == null)
+    return `한도 없이 전액 <span class="mono">${pct(p.tiers[0].rate)}</span>`;
+  return p.tiers.map((t,i)=>{
+    const head = t.upto == null ? '초과' : wan(t.upto) + ' 이하';
+    return `${head} <span class="mono">${pct(t.rate)}</span>`;
+  }).join(' · ');
+}
+
+function stripOf(p, principal){
+  const bands = bandsOf(p, false).filter(b=>!b.bonus);
+  if (principal <= 0) return '';
+  const segs = [];
+  if (p.whole){
+    const r = calc(p, principal, 1, false).rows[0];
+    if (r) segs.push({w:1, rate:r.rate});
+  } else {
+    let prev = 0;
+    for (const b of bands){
+      const cap = (b.upto == null) ? Infinity : b.upto;
+      const to = Math.min(principal, cap);
+      if (to > prev) segs.push({w:(to-prev)/principal, rate:b.rate});
+      prev = cap;
+      if (prev >= principal) break;
+    }
+  }
+  return `<div class="strip">${segs.map(s=>
+    `<i style="flex:${Math.max(s.w,0.012)};background:${bandColor(s.rate)}"></i>`).join('')}</div>`;
+}
+
+function badgesOf(p, principal, taxInfo){
+  const out = [];
+  out.push(`<span class="bd pay">${p.pay_cycle==='monthly'?'매월 지급':'분기 지급'}</span>`);
+  if (p.anytime) out.push('<span class="bd pay">수시 요청 가능</span>');
+  if (principal > 100000000) out.push('<span class="bd warn">보호 1억까지</span>');
+  if (p.taxfree === true) out.push('<span class="bd safe">비과세 가능</span>');
+  if (p.taxfree === false) out.push('<span class="bd warn">비과세 불가</span>');
+  if (!p.bonus && !p.bonus_required) out.push('<span class="bd">우대조건 없음</span>');
+  if (p.bonus && state.bonus) out.push(`<span class="bd gold">우대 +${p.bonus.add.toFixed(2)}%p</span>`);
+  if (p.bonus_required) out.push('<span class="bd gold">우대 포함 금리</span>');
+  return out.join('');
+}
+
+function detailOf(p, principal, days, taxInfo){
+  const c = calc(p, principal, days, state.bonus);
+  const rows = c.rows.filter(r=>!r.bonus);
+  const bonusRows = c.rows.filter(r=>r.bonus);
+  const bandLabel = r => {
+    const to = r.to >= principal ? principal : r.to;
+    if (r.from === 0 && to >= principal) return '잔액 전체';
+    if (r.from === 0) return wan(to) + '원까지';
+    return wan(r.from) + ' ~ ' + wan(to) + '원';
+  };
+  const grossEff = c.eff;
+  const net = c.gross * (1 - TAX);
+  const netEff = (principal > 0 && days > 0) ? net / principal / (days/365) * 100 : 0;
+  let tierTable = '';
+  if (principal > 0){
+    tierTable = `<table class="tiers"><colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"></colgroup>`
+      + `<thead><tr><th>${p.whole?'잔액 구간':'구간'}</th><th>금리</th><th>이자(세전)</th><th class="th-net">이자(세후)</th></tr></thead><tbody>`;
+    const line = (label, rate, interest) =>
+      `<tr><td>${label}</td><td class="n">${rate}</td><td class="n">${won(interest)}</td><td class="net">${won(interest*(1-TAX))}</td></tr>`;
+    tierTable += (p.whole
+      ? rows.map(r=>line('잔액 전체', pct(r.rate), r.interest)).join('')
+      : rows.map(r=>line(bandLabel(r), pct(r.rate), r.interest)).join('')
+    );
+    if (bonusRows.length){
+      tierTable += bonusRows.map(r=>
+        `<tr><td>우대 ${wan(r.from)}~${wan(r.to)}원</td><td class="n">+${r.rate.toFixed(2)}%p</td><td class="n">${won(r.interest)}</td><td class="net">${won(r.interest*(1-TAX))}</td></tr>`).join('');
+    }
+    tierTable += `<tr><td><b>합계</b></td><td class="n"><b>${pct(grossEff)}</b></td><td class="n"><b>${won(c.gross)}</b></td><td class="net"><b>${won(net)}</b></td></tr>`;
+    tierTable += `</tbody></table>`;
+    tierTable += `<div class="eff-pair">
+      <div class="ep"><span class="ep-l">세전 실효</span><b>${pct(grossEff)}</b><b class="ep-a">${won(c.gross)}</b></div>
+      <div class="ep net"><span class="ep-l">세후 실효</span><b>${pct(netEff)}</b><b class="ep-a">${won(net)}</b></div>
+      ${p.taxfree === true ? `<div class="ep"><span class="ep-l">비과세 시</span><b>${pct(grossEff)}</b><b class="ep-a">${won(c.gross)}</b><span style="color:var(--muted)">세금 없음</span></div>` : ''}
+    </div>`;
+  }
+
+  const tf = p.taxfree === true ? '가능'
+           : p.taxfree === false ? '불가'
+           : '확인 필요';
+  const basisDay = (DATA.verified_on || '2026-12-05');
+
+  return `<div class="detail">
+    ${tierTable}
+    <dl class="kv">
+      <dt>이자 지급</dt><dd>${p.settle}</dd>
+      <dt>가입 대상</dt><dd>${p.target || '—'}</dd>
+      <dt>비과세</dt><dd>${tf}</dd>
+      <dt>기준일</dt><dd>${basisDay} 공식 상품공시 확인</dd>
+      ${p.bonus ? `<dt>우대 조건</dt><dd>${p.bonus.label} → ${wan(p.bonus.upto||0)}원까지 +${p.bonus.add.toFixed(2)}%p</dd>` : ''}
+    </dl>
+    ${p.note ? `<div class="note${p.tone==='warn'?'':' info'}">${p.note}</div>` : ''}
+    ${p.source ? `<a class="src" href="${p.source}" target="_blank" rel="noopener">공식 상품공시 열기 ↗</a>` : ''}
+  </div>`;
+}
+
+function topBandOf(p){
+  let best = p.tiers[0];
+  for (const t of p.tiers) if (t.rate > best.rate) best = t;
+  return best;
+}
+function limitOf(p){
+  if (p.whole) return {text:'잔액 구간제', title:'예치 잔액 전체로 금리가 정해져요'};
+  const t = topBandOf(p);
+  if (t.upto == null) return {text:'한도 없음', title:'금액 제한 없이 같은 금리'};
+  return {text:`${wan(t.upto)}까지 ${pct(t.rate)}`, title:'최고금리가 적용되는 한도'};
+}
+function rowBadgesOf(p, principal){
+  const out = [];
+  const lim = limitOf(p);
+  out.push(`<span class="bd" title="${lim.title}">${lim.text}</span>`);
+  out.push(`<span class="bd pay">${p.pay_cycle==='monthly'?'매월 지급':'분기 지급'}</span>`);
+  if (p.anytime) out.push('<span class="bd pay">수시 가능</span>');
+  if (p.bonus_required) out.push('<span class="bd gold">우대 충족 시</span>');
+  else if (p.bonus && state.bonus) out.push(`<span class="bd gold">우대 +${p.bonus.add.toFixed(2)}%p</span>`);
+  if (p.taxfree === true) out.push('<span class="bd safe">비과세 가능</span>');
+  if (state.tax === 'free' && p.taxfree === false) out.push('<span class="bd warn">비과세 불가</span>');
+  if (principal > 100000000) out.push('<span class="bd warn">보호 1억까지</span>');
+  return out.join('');
+}
+
+function gapHtml(g){
+  return `<span class="gap" title="${g.rank}위 상품의 월 예상 이자보다 많아요">${g.rank}위보다 월 <b>+${comma(g.amount)}원</b></span>`;
+}
+
+function rowHtml(it, i, principal, days){
+  const {p, main, other, ti, rank, pairLabel} = it;
+  const annual = principal * main.eff / 100;
+  const monthly = annual / 12;
+  const basis = main.label.split(' ')[0];
+  const open = openSet.has(p.id);
+  return `<li class="rrow${open?' open':''}${rank===1?' best':''}" data-id="${p.id}">
+    <div class="ri" role="button" tabindex="0" aria-expanded="${open}">
+      <span class="rk">${rank}</span>
+      <div class="rwho">
+        <div class="rbank"><span class="bn">${p.bank}</span>${rank===1?'<span class="besttag">BEST</span>':''}</div>
+        <div class="rname">${p.name}</div>
+        <span class="rint"><i>${basis} 예상</i><b>연 ${won(annual)}</b><b>월 ${won(monthly)}</b></span>
+      </div>
+      <div class="rrate">
+        <span class="rpair" aria-label="${other.label} ${rate2(other.eff)}% → ${main.label} ${rate2(main.eff)}%">
+          <span class="al">${rate2(other.eff)}<span class="pc">%</span></span>
+          <span class="ar" aria-hidden="true">→</span>
+          <b>${rate2(main.eff)}<span class="pc">%</span></b>
+        </span>
+        <span class="bl">${pairLabel}</span>
+      </div>
+    </div>
+    <div class="rfoot">
+      ${it.gap ? gapHtml(it.gap) : ''}
+      ${rowBadgesOf(p, principal)}
+      <span class="rr-chev" aria-hidden="true">▸</span>
+    </div>
+    ${detailOf(p, principal, days, ti)}
+  </li>`;
+}
+
+function cardHtml(it, i, principal, days){
+  const {p, c, net, ti, main, other, rank, pairLabel} = it;
+  const open = openSet.has(p.id);
+  const warn = ti.fallback ? ' 비과세 가입이 안 돼 세후로 계산했어요.' : '';
+  return `<li class="card${open?' open':''}${rank===1?' best':''}" data-id="${p.id}">
+      <div class="row">
+        <div class="rk">${String(rank).padStart(2,'0')}</div>
+        <div class="who">
+          <div class="bank"><span class="bn">${p.bank}</span>${rank===1?'<span class="besttag">BEST</span>':''}</div>
+          <div class="pname">${p.name}${p.tag?` <span style="font-size:10px;color:var(--muted);font-weight:700">${p.tag}</span>`:''}</div>
+        </div>
+        <div class="amt-big">
+          <span class="rpair big" aria-label="${other.label} ${rate2(other.eff)}% → ${main.label} ${rate2(main.eff)}%">
+            <span class="al">${rate2(other.eff)}<span class="pc">%</span></span>
+            <span class="ar" aria-hidden="true">→</span>
+            <span class="rate mono">${rate2(main.eff)}<span class="pct">%</span></span>
+          </span>
+          <span class="rate-cap">${pairLabel}</span>
+          <span class="interest mono">${won(main.amt)}</span>
+          <span class="alt mono"><i>${other.label}</i><span class="amt">${won(other.amt)}</span></span>
+        </div>
+      </div>
+      ${stripOf(p, principal)}
+      <div class="legend">${legendOf(p)}</div>
+      <div class="badges">${it.gap ? gapHtml(it.gap) : ''}${badgesOf(p, principal, ti)}</div>
+      <div class="more"><span class="ar">▸</span>구간별 계산 · 지급일 · 주의사항${warn?' · <span style="color:var(--warn)">비과세 불가</span>':''}</div>
+      ${detailOf(p, principal, days, ti)}
+    </li>`;
+}
+
+function renderList(){
+  const principal = state.amount;
+  const days = daysNow();
+  const items = DATA.products
+    .filter(passFilter)
+    .map(p=>{
+      const c = calc(p, principal, days, state.bonus);
+      const ti = taxRateFor(p, state.tax);
+      const net = c.gross * (1 - TAX);
+      const free = (p.taxfree === false) ? net : c.gross;
+      const eff = g => (principal>0 && days>0) ? g/principal/(days/365)*100 : 0;
+      const grossEff = c.eff, netEff = eff(net), freeEff = eff(free);
+      let main, other, pairLabel;
+      if (state.tax === 'pre'){
+        main  = {label:'세전 실효', eff:grossEff, amt:c.gross, eq:false};
+        other = {label:'세후', eff:netEff, amt:net};
+        pairLabel = '세후 → 세전 실효';
+      } else if (state.tax === 'free' && p.taxfree !== false){
+        main  = {label:'비과세 실효', eff:freeEff, amt:free, eq:p.taxfree === true};
+        other = {label:'일반세후', eff:netEff, amt:net};
+        pairLabel = '일반세후 → 비과세 실효';
+      } else {
+        main  = {label:'세후 실효', eff:netEff, amt:net, eq:false};
+        other = {label:'세전', eff:grossEff, amt:c.gross};
+        pairLabel = '세전 → 세후 실효';
+      }
+      return {p, c, net, netEff, grossEff, ti, main, other, pairLabel};
+    })
+    .sort((a,b)=> b.main.eff - a.main.eff || b.other.eff - a.other.eff);
+
+  /* 화면에 보이는 실효금리(소수 둘째 자리)가 같으면 동순위 — 표준 경쟁 순위 */
+  let lastKey = null, curRank = 0;
+  items.forEach((it, i) => {
+    const key = rate2(it.main.eff);
+    if (key !== lastKey){ curRank = i + 1; lastKey = key; }
+    it.rank = curRank;
+  });
+
+  /* 1등(공동 1위 포함)과 그 바로 다음 순위의 월 예상 이자 차이 */
+  items.forEach(it => { it.monthly = principal * it.main.eff / 100 / 12; });
+  const nextItem = items.find(it => it.rank > 1);
+  if (nextItem){
+    const nextMonthly = Math.round(nextItem.monthly);
+    items.forEach(it => {
+      if (it.rank !== 1) return;
+      const diff = Math.round(it.monthly) - nextMonthly;
+      if (diff > 0) it.gap = {rank: nextItem.rank, amount: diff};
+    });
+  }
+
+  /* 기본은 상위 5위(rank<=5)까지만, 동순위가 있으면 함께 보여 준다 */
+  const shown = showAll ? items : items.filter(it => it.rank <= TOP_N);
+
+  el('resTitle').textContent = state.tax === 'pre' ? '세전 실효금리 순' : (state.tax==='free'?'비과세 기준 실효금리 순':'세후 실효금리 순');
+  const cnt = (!showAll && shown.length < items.length)
+    ? `${shown.length}/${items.length}종` : `${items.length}종`;
+  el('resMeta').textContent = principal > 0
+    ? `${wan(principal)}원 · ${days}일 · ${cnt}`
+    : cnt;
+
+  const list = el('list');
+  if (!items.length){
+    list.className = '';
+    list.innerHTML = `<li class="empty">조건에 맞는 상품이 없어요. 필터를 '전체'로 바꿔 보세요.</li>`;
+    el('moreWrap').hidden = true;
+    return;
+  }
+  if (principal <= 0){
+    list.className = '';
+    list.innerHTML = `<li class="empty">금액을 입력하면 상품별 이자를 계산해 드려요.</li>`;
+    el('moreWrap').hidden = true;
+    return;
+  }
+
+  list.className = state.view === 'card' ? '' : 'ranked';
+  list.innerHTML = shown.map((it, i)=> state.view === 'card'
+    ? cardHtml(it, i, principal, days)
+    : rowHtml(it, i, principal, days)).join('');
+  renderMoreBtn(items.length);
+}
+
+function renderMoreBtn(total){
+  const wrap = el('moreWrap'), btn = el('moreBtn');
+  if (total <= TOP_N){ wrap.hidden = true; btn.innerHTML = ''; return; }
+  wrap.hidden = false;
+  btn.innerHTML = showAll
+    ? `<span class="arw">▲</span> 5위까지만 보기`
+    : `전체 보기 (${total}종) <span class="arw">▼</span>`;
+}
+
+function renderNotice(){
+  const p = state.amount;
+  const n = el('notice');
+  if (p > 100000000){
+    n.className = 'banner warn';
+    n.hidden = false;
+    n.innerHTML = '<div class="bh"><b>예금자보호 한도</b></div>'
+      + `<div>예치금 <b>${won(p)}</b> — 금융회사별로 원리금 <b>1억 원</b>까지만 보호돼요. `
+      + `초과분 ${won(p-100000000)}은 보호되지 않으니 은행을 나눠 넣는 편이 안전해요.</div>`;
+  } else {
+    n.hidden = true;
+    n.innerHTML = '';
+  }
+}
+
+/* ── 상태 반영 ────────────────────────────────────── */
+function renderAll(){
+  el('amt').value = comma(state.amount);
+  el('verified').textContent = (DATA.verified_on || '2026-12-05') + ' 공식 상품공시';
+  el('lastcheck').textContent = '기준일 고정';
+  renderChips();
+  renderSegs();
+  renderList();
+  renderRefs();
+  renderNotice();
+  document.documentElement.setAttribute('data-theme', themeNow());
+  el('themeBtn').textContent = isDark() ? '☀' : '☾';
+}
+
+function renderRefs(){
+  const refs = DATA.products.filter(p=>p.personal === false);
+  el('refs').hidden = !refs.length;
+  el('refList').innerHTML = refs.map(p=>
+    `<div class="rcard"><div><div class="rn">${p.name}</div>
+     <div class="rb">${p.bank} · ${p.block_reason || p.target}</div></div>
+     <div class="rr">${pct(p.top)}</div></div>`).join('');
+}
+
+/* ── 테마 ─────────────────────────────────────────── */
+function themeNow(){
+  const saved = ls.get(K.theme, '');
+  if (saved === 'dark' || saved === 'light') return saved;
+  return (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+}
+el('themeBtn').onclick = () => {
+  ls.set(K.theme, isDark() ? 'light' : 'dark');
+  document.documentElement.setAttribute('data-theme', themeNow());
+  el('themeBtn').textContent = isDark() ? '☀' : '☾';
+  renderList();
+};
+
+/* ── 입력 ─────────────────────────────────────────── */
+el('amt').addEventListener('input', e => {
+  const digits = (e.target.value || '').replace(/[^0-9]/g,'');
+  const n = clampAmt(parseInt(digits || '0', 10));
+  state.amount = n;
+  e.target.value = comma(n);
+  ls.set(K.amount, String(n));
+  renderChips(); renderList(); renderNotice();
+});
+el('amt').addEventListener('blur', e => { e.target.value = comma(state.amount); });
+
+el('amtChips').addEventListener('click', e => {
+  const b = e.target.closest('[data-amt]');
+  if (!b) return;
+  state.amount = parseInt(b.dataset.amt, 10);
+  ls.set(K.amount, String(state.amount));
+  el('amt').value = comma(state.amount);
+  renderChips(); renderList(); renderNotice();
+});
+
+el('termSeg').addEventListener('click', e => {
+  const b = e.target.closest('[data-term]');
+  if (!b) return;
+  state.term = b.dataset.term;
+  ls.set(K.term, state.term);
+  renderSegs(); renderList();
+});
+el('taxSeg').addEventListener('click', e => {
+  const b = e.target.closest('[data-tax]');
+  if (!b) return;
+  state.tax = b.dataset.tax;
+  ls.set(K.tax, state.tax);
+  renderSegs(); renderList();
+});
+el('filters').addEventListener('click', e => {
+  const b = e.target.closest('[data-filter]');
+  if (!b) return;
+  state.filter = b.dataset.filter;
+  ls.set(K.filter, state.filter);
+  renderSegs(); renderList();
+});
+el('moreBtn').addEventListener('click', () => {
+  showAll = !showAll;
+  renderList();
+});
+el('viewSeg').addEventListener('click', e => {
+  const b = e.target.closest('[data-view]');
+  if (!b) return;
+  state.view = b.dataset.view === 'card' ? 'card' : 'list';
+  ls.set(K.view, state.view);
+  renderSegs(); renderList();
+});
+el('bonusBox').addEventListener('change', e => {
+  state.bonus = !!e.target.checked;
+  ls.set(K.bonus, state.bonus ? '1' : '0');
+  renderList();
+});
+el('customdays').addEventListener('input', e => {
+  const n = Math.min(3650, Math.max(1, parseInt((e.target.value||'').replace(/[^0-9]/g,'')||'1',10)));
+  state.days = n;
+  ls.set(K.days, String(n));
+  renderList();
+});
+
+function toggleOpen(host){
+  if (!host) return;
+  const id = host.dataset.id;
+  let open;
+  if (openSet.has(id)){ openSet.delete(id); open = false; }
+  else { openSet.add(id); open = true; }
+  host.classList.toggle('open', open);
+  const btn = host.querySelector('.ri');
+  if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  try{ sessionStorage.setItem('parking.open', JSON.stringify([...openSet])); }catch(err){}
+}
+el('list').addEventListener('click', e => {
+  if (e.target.closest('a')) return;
+  toggleOpen(e.target.closest('[data-id]'));
+});
+el('list').addEventListener('keydown', e => {
+  if (e.key !== 'Enter' && e.key !== ' ') return;
+  const btn = e.target.closest('.ri');
+  if (!btn) return;
+  e.preventDefault();
+  toggleOpen(btn.closest('[data-id]'));
+});
+
+/* ── 시작 ─────────────────────────────────────────── */
+document.documentElement.setAttribute('data-theme', themeNow());
+renderAll();
+})();
+</script>
+</body>
+</html>
