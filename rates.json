@@ -1,0 +1,585 @@
+{
+  "verified_on": "2026-12-05",
+  "last_checked_at": "2026-12-08 09:34 KST",
+  "basis": "세전 연이율 · 2026-12-05 각 저축은행 공식 상품공시 확인",
+  "products": [
+    {
+      "id": "woori",
+      "bank": "우리금융저축은행",
+      "name": "첫번째 저축예금",
+      "tag": "비대면",
+      "top": 3.5,
+      "tiers": [
+        {
+          "upto": 200000000,
+          "rate": 3.5
+        },
+        {
+          "upto": null,
+          "rate": 1.1
+        }
+      ],
+      "whole": false,
+      "bonus": null,
+      "pay_cycle": "quarterly",
+      "anytime": false,
+      "settle": "3·6·9·12월 마지막 월 셋째 주 토요일 결산 → 다음 날 원금 가산",
+      "target": "개인 (1인 1계좌)",
+      "taxfree": true,
+      "note": "2억원까지 3.50%, 초과분은 1.10%.",
+      "bb_rate": 3.5,
+      "bb_names": [
+        "첫번째저축예금_비대면",
+        "첫번째 저축예금"
+      ],
+      "source": "https://www.woorisavingsbank.com/product/deposite/view.do?prdSn=317"
+    },
+    {
+      "id": "acuon",
+      "bank": "애큐온저축은행",
+      "name": "고수익자유예금",
+      "tag": "",
+      "top": 3.5,
+      "tiers": [
+        {
+          "upto": null,
+          "rate": 3.5
+        }
+      ],
+      "whole": false,
+      "bonus": null,
+      "pay_cycle": "quarterly",
+      "anytime": false,
+      "settle": "3·6·9·12월 셋째 금요일 결산 → 세금 공제 후 원금 가산",
+      "target": "개인·개인사업자·법인 (1인 1계좌)",
+      "taxfree": false,
+      "note": "한도 없이 전액 3.50%. 비과세 불가, 예금자보호 1억원.",
+      "bb_rate": 3.5,
+      "bb_names": [
+        "고수익자유예금"
+      ],
+      "source": "https://www.acuonsb.co.kr/"
+    },
+    {
+      "id": "jt",
+      "bank": "JT저축은행",
+      "name": "JT점프업 II 저축예금",
+      "tag": "비대면",
+      "top": 3.5,
+      "tiers": [
+        {
+          "upto": 50000000,
+          "rate": 3.5
+        },
+        {
+          "upto": 100000000,
+          "rate": 2.75
+        },
+        {
+          "upto": null,
+          "rate": 0.5
+        }
+      ],
+      "whole": false,
+      "bonus": null,
+      "pay_cycle": "monthly",
+      "anytime": false,
+      "settle": "매월 세 번째 토요일까지 계산분 → 다음 날 원금 가산",
+      "target": "개인 (1인 1계좌)",
+      "taxfree": null,
+      "note": "5천만원까지만 3.50%. 5천만~1억 2.75%, 1억 초과 0.50%.",
+      "bb_rate": 3.5,
+      "bb_names": [
+        "점프업2 저축예금_비대면",
+        "JT점프업 II 저축예금"
+      ],
+      "source": "https://jt-bank.co.kr/deposit/DEP0501.view"
+    },
+    {
+      "id": "daishin",
+      "bank": "대신저축은행",
+      "name": "더드리고입출금통장",
+      "tag": "모바일",
+      "top": 3.4,
+      "tiers": [
+        {
+          "upto": 200000000,
+          "rate": 3.4
+        },
+        {
+          "upto": null,
+          "rate": 0.1
+        }
+      ],
+      "whole": false,
+      "bonus": null,
+      "pay_cycle": "monthly",
+      "anytime": false,
+      "settle": "매월 셋째 주 월요일 원금 가산",
+      "target": "개인 · 모바일 전용 · 만 19세 이상",
+      "taxfree": null,
+      "note": "2026-12-05 현재 온라인 서비스·예금상품 판매 일시 중단 공지 게시 중. 가입 전 앱에서 확인.",
+      "bb_rate": 3.4,
+      "bb_names": [
+        "더드리고 입출금통장",
+        "더드리고입출금통장"
+      ],
+      "source": "https://bank.daishin.com/",
+      "tone": "warn"
+    },
+    {
+      "id": "ygr_premium",
+      "bank": "예가람저축은행",
+      "name": "The프리미엄 멤버십 파킹통장",
+      "tag": "",
+      "top": 3.31,
+      "tiers": [
+        {
+          "upto": 200000000,
+          "rate": 3.31
+        },
+        {
+          "upto": 300000000,
+          "rate": 3.3
+        },
+        {
+          "upto": null,
+          "rate": 3.2
+        }
+      ],
+      "whole": false,
+      "bonus": null,
+      "pay_cycle": "quarterly",
+      "anytime": true,
+      "settle": "매 분기 셋째 주 토요일 결산 → 익일 원금 가산 (비대면 수시 요청 가능)",
+      "target": "개인 (비거주 외국인 제외)",
+      "taxfree": null,
+      "note": "2억원 미만 잔액 전체 3.31%. 2억~3억 3.30%, 3억 이상 3.20%. 비대면 앱에서 수시(매일) 이자 지급 요청 가능.",
+      "bb_rate": 3.31,
+      "bb_names": [
+        "The프리미엄 멤버십 파킹통장"
+      ],
+      "source": "https://www.yegaramsb.co.kr/deposit/product.frm"
+    },
+    {
+      "id": "ygr_erun",
+      "bank": "예가람저축은행",
+      "name": "E-RUN플러스 파킹통장",
+      "tag": "비대면",
+      "top": 3.2,
+      "tiers": [
+        {
+          "upto": 50000000,
+          "rate": 3.2
+        },
+        {
+          "upto": null,
+          "rate": 2.7
+        }
+      ],
+      "whole": false,
+      "bonus": {
+        "add": 0.3,
+        "upto": 50000000,
+        "label": "우대 3항목(첫거래·자동이체·체크카드) 각 0.10%p"
+      },
+      "pay_cycle": "quarterly",
+      "anytime": true,
+      "settle": "매 분기 셋째 주 토요일 결산 → 익일 원금 가산 (비대면 수시 요청 가능)",
+      "target": "개인 · 모바일 전용",
+      "taxfree": null,
+      "note": "우대 3항목을 모두 채우면 5천만원 이하분이 최대 3.50%. 초과분은 우대 없이 2.70%. 비대면 앱에서 수시(매일) 이자 지급 요청 가능.",
+      "bb_rate": 3.2,
+      "bb_names": [
+        "E-RUN플러스 파킹통장(비대면)",
+        "E-RUN플러스 파킹통장"
+      ],
+      "source": "https://www.yegaramsb.co.kr/deposit/product.frm"
+    },
+    {
+      "id": "kiwoom",
+      "bank": "키움저축은행",
+      "name": "더 키움 플러스 파킹통장",
+      "tag": "모바일",
+      "top": 3.3,
+      "tiers": [
+        {
+          "upto": 200000000,
+          "rate": 3.3
+        },
+        {
+          "upto": null,
+          "rate": 2.0
+        }
+      ],
+      "whole": false,
+      "bonus": {
+        "add": 0.1,
+        "upto": 200000000,
+        "label": "첫거래"
+      },
+      "pay_cycle": "quarterly",
+      "anytime": true,
+      "settle": "3·6·9·12월 셋째 주 일요일 결산 또는 비대면 수시 요청",
+      "target": "개인 (1인 1계좌) · 모바일 전용",
+      "taxfree": null,
+      "note": "첫거래면 2억원까지 3.40%. 초과분은 2.00%.",
+      "bb_rate": 3.3,
+      "bb_names": [
+        "더 키움 플러스 파킹통장"
+      ],
+      "source": "https://www.kiwoombank.com/"
+    },
+    {
+      "id": "kiwoomyes",
+      "bank": "키움예스저축은행",
+      "name": "예스파킹통장",
+      "tag": "",
+      "top": 3.3,
+      "tiers": [
+        {
+          "upto": 30000000,
+          "rate": 0.5
+        },
+        {
+          "upto": 50000000,
+          "rate": 2.0
+        },
+        {
+          "upto": 100000000,
+          "rate": 2.4
+        },
+        {
+          "upto": null,
+          "rate": 3.3
+        }
+      ],
+      "whole": true,
+      "bonus": null,
+      "pay_cycle": "quarterly",
+      "anytime": true,
+      "settle": "매 분기 마지막 월 셋째 주 토요일 익일 (또는 비대면 수시 요청)",
+      "target": "개인 · 만 19세 이상 내국인",
+      "taxfree": null,
+      "note": "특이 구조 — 잔액이 1억원을 넘으면 잔액 전체에 3.30%. 1억원 이하면 3천만 이하 0.50%, 5천만 이하 2.00%, 1억 이하 2.40%(구간별 전액 적용). 12/4 공지로 2026-12-07 금리 변경 예고 — 변경 후 재확인 필요.",
+      "legend": "1억원 초과 → 잔액 전체 <span class=\"mono\">3.30%</span> · 1억원 이하는 최대 2.40%",
+      "bb_rate": 3.3,
+      "bb_names": [
+        "예스파킹통장"
+      ],
+      "source": "https://kiwoomyes.ibs.fsb.or.kr/ProdList_001.act?rnum=48",
+      "tone": "warn"
+    },
+    {
+      "id": "db_mdream",
+      "bank": "DB저축은행",
+      "name": "M-DreamBig 보통예금",
+      "tag": "모바일",
+      "top": 3.3,
+      "tiers": [
+        {
+          "upto": 200000000,
+          "rate": 3.3
+        },
+        {
+          "upto": 1000000000,
+          "rate": 1.5
+        },
+        {
+          "upto": null,
+          "rate": 0.5
+        }
+      ],
+      "whole": false,
+      "bonus": null,
+      "pay_cycle": "monthly",
+      "anytime": false,
+      "settle": "매월 세 번째 일요일 직전 영업일 결산 → 다음 날 지급",
+      "target": "만 19세 이상 개인 · 모바일 앱",
+      "taxfree": null,
+      "note": "2억원까지 3.30%. 2억~10억 1.50%, 10억 초과 0.50%.",
+      "bb_rate": 3.3,
+      "bb_names": [
+        "M-DreamBig 보통예금"
+      ],
+      "source": "https://www.idbsb.com/itb/main"
+    },
+    {
+      "id": "db_happy",
+      "bank": "DB저축은행",
+      "name": "DB행복파킹통장",
+      "tag": "모바일",
+      "top": 5.0,
+      "tiers": [
+        {
+          "upto": 3000000,
+          "rate": 5.0
+        },
+        {
+          "upto": 30000000,
+          "rate": 3.0
+        },
+        {
+          "upto": null,
+          "rate": 2.5
+        }
+      ],
+      "whole": false,
+      "bonus": null,
+      "bonus_required": true,
+      "pay_cycle": "monthly",
+      "anytime": false,
+      "settle": "매월 세 번째 일요일 직전 영업일 결산 → 다음 날 원금 가산",
+      "target": "만 19세 이상 개인 · 모바일 앱",
+      "taxfree": null,
+      "note": "표시 금리는 우대조건을 채웠을 때의 최대 금리. 기본금리는 3.00%이므로 우대조건을 못 채우면 5.00%가 붙지 않음.",
+      "bb_rate": 3.0,
+      "bb_names": [
+        "DB행복파킹통장"
+      ],
+      "source": "https://www.idbsb.com/itb/main"
+    },
+    {
+      "id": "shinhan",
+      "bank": "신한저축은행",
+      "name": "참신한파킹통장",
+      "tag": "모바일",
+      "top": 3.2,
+      "tiers": [
+        {
+          "upto": 100000000,
+          "rate": 3.2
+        },
+        {
+          "upto": 1000000000,
+          "rate": 2.7
+        },
+        {
+          "upto": null,
+          "rate": 2.2
+        }
+      ],
+      "whole": false,
+      "bonus": null,
+      "pay_cycle": "monthly",
+      "anytime": false,
+      "settle": "매월 3일 결산 → 익일(4일) 원금 합산",
+      "target": "만 19세 이상 개인 · 모바일 전용",
+      "taxfree": null,
+      "note": "1억원까지 3.20%. 1억~10억 2.70%, 10억 초과 2.20%.",
+      "bb_rate": 3.2,
+      "bb_names": [
+        "참신한파킹통장"
+      ],
+      "source": "https://nweb.shinhansavings.com/PD_0170"
+    },
+    {
+      "id": "ibk",
+      "bank": "IBK저축은행",
+      "name": "IBKSB e-파킹통장",
+      "tag": "비대면",
+      "top": 3.2,
+      "tiers": [
+        {
+          "upto": 300000000,
+          "rate": 3.2
+        },
+        {
+          "upto": 1000000000,
+          "rate": 1.5
+        },
+        {
+          "upto": null,
+          "rate": 0.1
+        }
+      ],
+      "whole": false,
+      "bonus": null,
+      "pay_cycle": "quarterly",
+      "anytime": false,
+      "settle": "매 분기 마지막 월 셋째 주 토요일 결산 → 익일 원금 가산",
+      "target": "만 19세 이상 개인 · 비대면 전용",
+      "taxfree": null,
+      "note": "현행 판매 상품. 2026-09 출시된 'e-파킹통장 프로'(2억 3.50%)는 현재 판매 목록에 없음.",
+      "bb_rate": 3.2,
+      "bb_names": [
+        "IBKSB e-파킹통장"
+      ],
+      "source": "https://www.ibksb.co.kr/dep0201001b?id=12"
+    },
+    {
+      "id": "daol",
+      "bank": "다올저축은행",
+      "name": "Fi 쌈짓돈Ⅲ 통장",
+      "tag": "",
+      "top": 5.0,
+      "tiers": [
+        {
+          "upto": 1000000,
+          "rate": 5.0
+        },
+        {
+          "upto": 50000000,
+          "rate": 3.5
+        },
+        {
+          "upto": null,
+          "rate": 2.5
+        }
+      ],
+      "whole": false,
+      "bonus": null,
+      "pay_cycle": "monthly",
+      "anytime": false,
+      "settle": "매월 셋째 주 토요일 결산 → 익일 원금 가산",
+      "target": "개인 (1인 1계좌)",
+      "taxfree": null,
+      "note": "10/23 금리 변경으로 500만~5천만원 구간이 3.50%로 인상.",
+      "bb_rate": 5.0,
+      "bb_names": [
+        "Fi 쌈짓돈Ⅲ 통장",
+        "Fi 쌈짓돈3 통장"
+      ],
+      "source": "https://www.daolsb.com/deposit/goods.do?gds_cd=DC215"
+    },
+    {
+      "id": "hb",
+      "bank": "HB저축은행",
+      "name": "HB하루플러스통장",
+      "tag": "APP",
+      "top": 5.0,
+      "tiers": [
+        {
+          "upto": 1000000,
+          "rate": 5.0
+        },
+        {
+          "upto": 10000000,
+          "rate": 4.0
+        },
+        {
+          "upto": 50000000,
+          "rate": 3.0
+        },
+        {
+          "upto": null,
+          "rate": 3.0
+        }
+      ],
+      "whole": false,
+      "bonus": {
+        "add": 0.2,
+        "upto": 1000000,
+        "label": "첫거래"
+      },
+      "pay_cycle": "quarterly",
+      "anytime": false,
+      "settle": "3·6·9·12월 셋째 주 토요일 결산 → 익일 원금 가산",
+      "target": "만 19세 이상 개인 · APP 전용",
+      "taxfree": null,
+      "note": "11/28부터 5천만원 초과분이 2.50%→3.00%. 12/4 변경 공지는 정기예금·회전정기예금 건으로 하루플러스와 무관.",
+      "bb_rate": 5.0,
+      "bb_names": [
+        "HB하루플러스통장"
+      ],
+      "source": "https://www.hbsb.co.kr/deposit/haru-plus"
+    },
+    {
+      "id": "charm",
+      "bank": "참저축은행",
+      "name": "파킹통장 (비대면 전용)",
+      "tag": "비대면",
+      "top": 4.5,
+      "tiers": [
+        {
+          "upto": 1000000,
+          "rate": 4.5
+        },
+        {
+          "upto": 5000000,
+          "rate": 3.5
+        },
+        {
+          "upto": null,
+          "rate": 0.1
+        }
+      ],
+      "whole": false,
+      "bonus": null,
+      "pay_cycle": "quarterly",
+      "anytime": false,
+      "settle": "3·6·9·12월 셋째 주 토요일 계산 → 익일 원금 합산",
+      "target": "만 19세 이상 개인 · 외국인 불가",
+      "taxfree": null,
+      "note": "보통예금(파킹통장) 상품. 참저축은행의 일반 보통예금은 0.10%로 다른 상품.",
+      "bb_rate": 4.5,
+      "bb_names": [
+        "보통예금(파킹통장)",
+        "파킹통장(비대면 전용상품)"
+      ],
+      "source": "https://www.charmbank.co.kr/gdm/productInfo1600"
+    },
+    {
+      "id": "ok_viz",
+      "bank": "OK저축은행",
+      "name": "OK대박통장 비즈플러스",
+      "tag": "",
+      "top": 3.5,
+      "tiers": [
+        {
+          "upto": null,
+          "rate": 3.5
+        }
+      ],
+      "whole": false,
+      "bonus": null,
+      "pay_cycle": "monthly",
+      "anytime": false,
+      "settle": "매월 셋째 주 토요일 다음 날, 해지 시",
+      "target": "부보금융기관 전용",
+      "taxfree": null,
+      "note": "부보금융기관 전용 상품으로 개인은 가입할 수 없고 예금자보호 대상도 아님.",
+      "bb_rate": 3.5,
+      "bb_names": [
+        "OK대박통장 비즈플러스"
+      ],
+      "source": "https://www.oksavingsbank.com/#/gdsDepsFrdmDtl?depsGdsSqno=1329",
+      "personal": false,
+      "block_reason": "부보금융기관 전용 · 개인 가입 불가",
+      "tone": "warn"
+    },
+    {
+      "id": "kyobosbi",
+      "bank": "교보SBI저축은행",
+      "name": "아이통장",
+      "tag": "",
+      "top": 3.2,
+      "tiers": [
+        {
+          "upto": 3000000,
+          "rate": 3.2
+        },
+        {
+          "upto": null,
+          "rate": 0.2
+        }
+      ],
+      "whole": false,
+      "bonus": null,
+      "pay_cycle": "monthly",
+      "anytime": false,
+      "settle": "매월 말일 결산 → 익월 1일 지급 (공식 페이지 확인 불가)",
+      "target": "19세 미만 미성년자 전용",
+      "taxfree": null,
+      "note": "미성년자 전용 상품. 2026-12-05 현재 교보SBI 공식 홈페이지가 504로 응답하지 않아 금감원 공시를 옮긴 2차 자료 기준이며, 가입 전 사이다뱅크 앱에서 재확인 필요.",
+      "bb_rate": 3.2,
+      "bb_names": [
+        "아이통장"
+      ],
+      "source": "https://www.kyobosbi.com/",
+      "personal": false,
+      "block_reason": "19세 미만 미성년자 전용",
+      "tone": "warn"
+    }
+  ]
+}

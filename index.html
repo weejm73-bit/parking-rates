@@ -94,6 +94,25 @@ h1{margin:0;font-size:19px;font-weight:800;letter-spacing:-.5px;line-height:1.15
 .board-head .dot{width:3px;height:3px;border-radius:50%;background:var(--muted);opacity:.6;flex:0 0 auto}
 .board-head span{white-space:nowrap}
 .board-head #lastcheck{color:var(--teal)}
+/* 최신 금리 불러오기 — 기준일 줄 오른쪽 끝 */
+.board-head .refresh{margin-left:auto;display:inline-flex;align-items:center;gap:5px;padding:5px 10px;
+  border-radius:999px;border:1px solid var(--accent-2);background:var(--accent-soft);color:var(--accent);
+  font-size:11px;font-weight:800;letter-spacing:0;text-transform:none;white-space:nowrap;line-height:1.15;
+  transition:background .15s ease,color .15s ease,transform .1s ease}
+.board-head .refresh:hover{background:var(--accent-2);color:var(--card)}
+.board-head .refresh:active{transform:scale(.97)}
+.board-head .refresh:disabled{opacity:.7;cursor:progress}
+.board-head .refresh .rf-ic{font-size:12px;line-height:1;display:inline-block}
+.board-head .refresh.spin .rf-ic{animation:rfspin .9s linear infinite}
+@keyframes rfspin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.board-head .refresh.spin .rf-ic{animation:none}}
+@media(max-width:520px){.board-head .refresh{margin-left:0;order:9}}
+.rstatus{display:flex;align-items:flex-start;gap:6px;margin-top:8px;font-size:11.5px;font-weight:600;
+  color:var(--teal);line-height:1.4}
+.rstatus[data-kind="error"]{color:var(--warn)}
+.rstatus[data-kind="loading"]{color:var(--muted)}
+.rstatus .rs-ic{flex:0 0 auto;line-height:1.4}
+.rstatus b{font-weight:800}
 .amount{margin-top:10px}
 .amount label{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.02em}
 .amt-line{display:flex;align-items:baseline;gap:5px;border-bottom:1.5px solid var(--line);
@@ -365,7 +384,11 @@ footer b{color:var(--ink-2)}
     <span class="bh-basis">세전 연이율</span><span class="dot"></span>
     <span id="verified">2026-12-05 공식 상품공시</span><span class="dot"></span>
     <span id="lastcheck">기준일 고정</span>
+    <button type="button" class="refresh" id="refreshBtn" title="rates.json에서 최신 금리를 다시 불러옵니다">
+      <span class="rf-ic" aria-hidden="true">🔄</span><span id="refreshLabel">최신 금리 불러오기</span>
+    </button>
   </div>
+  <div class="rstatus" id="refreshStatus" hidden role="status" aria-live="polite"></div>
 
   <div class="amount">
     <label for="amt">예치금액</label>
@@ -399,7 +422,7 @@ footer b{color:var(--ink-2)}
 </section>
 
 <div class="banner" id="staticNote">
-  <b>2026-12-05 공식 상품공시</b> 기준 고정 판이에요. 실시간 조회 없이 바로 계산되고, 이후 금리는 가입 전 은행 앱·홈페이지에서 다시 확인하세요.
+  <b>2026-12-05 공식 상품공시</b>로 만든 판이에요. 페이지를 열 때마다 <b>rates.json</b>의 최신본을 다시 불러오고, 위쪽 <b>🔄 최신 금리 불러오기</b> 버튼으로도 새로 고칠 수 있어요. 그래도 가입 전에는 은행 앱·홈페이지에서 그날 금리를 확인하세요.
 </div>
 <div id="notice" hidden></div>
 
@@ -427,12 +450,14 @@ footer b{color:var(--ink-2)}
   <b>금리는 세전 연이율</b>이고, 이자 계산은 예치 기간 동안 잔액이 그대로 유지된다고 보고 단리를 365일 기준으로 나눈 값이에요.
   카드 오른쪽에 <b>작은 보조금리 → 큰 숫자(지금 고른 기준)</b>를 가로로 나란히 적고, 그 아래 <b>세전 → 세후 실효</b>처럼 어느 쪽에서 어느 쪽으로 바뀐 값인지 밝혀 두었어요. 세후는 이자소득세 15.4%(소득세 14% + 지방소득세 1.4%)를 뺀 값이에요.
   실제 상품은 결산일·원금 가산 방식에 따라 몇 천 원 차이가 날 수 있어요.
-  <br>금리·한도는 <b>2026-12-05 각 저축은행 공식 상품공시</b>를 직접 확인한 값이며, 금리 비교 사이트의 표시값은 대조용으로만 참고했어요.
+  <br>금리·한도는 <b>2026-12-05 각 저축은행 공식 상품공시</b>를 직접 확인한 값이며, 금리 비교 사이트의 표시값은 대조용으로만 참고했어요. 이후 바뀐 금리는 <b>🔄 최신 금리 불러오기</b>를 누르거나 페이지를 다시 열 때 <b>rates.json</b>에서 새로 받아 옵니다.
   가입 전 해당 은행 앱·홈페이지에서 그날의 금리를 꼭 다시 확인하세요.
 </footer>
 
-<script id="ratesData" type="application/json">{
+<script id="ratesData" type="application/json">
+{
   "verified_on": "2026-12-05",
+  "last_checked_at": "2026-12-08 09:34 KST",
   "basis": "세전 연이율 · 2026-12-05 각 저축은행 공식 상품공시 확인",
   "products": [
     {
@@ -694,7 +719,7 @@ footer b{color:var(--ink-2)}
       "target": "개인 · 만 19세 이상 내국인",
       "taxfree": null,
       "note": "특이 구조 — 잔액이 1억원을 넘으면 잔액 전체에 3.30%. 1억원 이하면 3천만 이하 0.50%, 5천만 이하 2.00%, 1억 이하 2.40%(구간별 전액 적용). 12/4 공지로 2026-12-07 금리 변경 예고 — 변경 후 재확인 필요.",
-      "legend": "1억원 초과 → 잔액 전체 <span class=\"mono\">3.30%<\/span> · 1억원 이하는 최대 2.40%",
+      "legend": "1억원 초과 → 잔액 전체 <span class=\"mono\">3.30%</span> · 1억원 이하는 최대 2.40%",
       "bb_rate": 3.3,
       "bb_names": [
         "예스파킹통장"
@@ -1014,13 +1039,18 @@ footer b{color:var(--ink-2)}
       "tone": "warn"
     }
   ]
-}</script>
+}
+</script>
 <script>
 (function(){
 "use strict";
 
 /* ── 자료 ─────────────────────────────────────────── */
-const DATA = JSON.parse(document.getElementById('ratesData').textContent);
+/* 인라인 ratesData는 폴백 — 페이지를 열면 rates.json의 최신본으로 갈아 끼운다 */
+const FALLBACK = JSON.parse(document.getElementById('ratesData').textContent);
+let DATA = FALLBACK;
+const RATES_URL = './rates.json';
+let lastCheckedAt = DATA.last_checked_at || '';
 
 const TOP_N = 5;
 
@@ -1495,7 +1525,10 @@ function renderNotice(){
 function renderAll(){
   el('amt').value = comma(state.amount);
   el('verified').textContent = (DATA.verified_on || '2026-12-05') + ' 공식 상품공시';
-  el('lastcheck').textContent = '기준일 고정';
+  const stamp = checkedLabel();
+  el('lastcheck').textContent = stamp ? '최근 확인 ' + stamp : '기준일 고정';
+  el('lastcheck').title = lastCheckedAt ? '마지막으로 최신 금리를 확인한 시각: ' + lastCheckedAt
+    : '페이지에 내장된 기준일 데이터예요';
   renderChips();
   renderSegs();
   renderList();
@@ -1614,9 +1647,69 @@ el('list').addEventListener('keydown', e => {
   toggleOpen(btn.closest('[data-id]'));
 });
 
+/* ── 최신 금리 불러오기 (rates.json) ────────────── */
+/* last_checked_at "2026-12-08 09:34 KST" → "12-08 09:34" */
+function checkedLabel(){
+  const m = /(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/.exec(lastCheckedAt || '');
+  return m ? `${m[2]}-${m[3]} ${m[4]}:${m[5]}` : '';
+}
+function setStatus(kind, html){
+  const box = el('refreshStatus');
+  if (!html){ box.hidden = true; box.removeAttribute('data-kind'); box.innerHTML = ''; return; }
+  box.hidden = false;
+  box.dataset.kind = kind;
+  box.innerHTML = `<span class="rs-ic" aria-hidden="true">${kind === 'error' ? '⚠️' : kind === 'loading' ? '⏳' : '✅'}</span><span>${html}</span>`;
+}
+
+let refreshing = false;
+async function loadRates(auto){
+  if (refreshing) return false;
+  refreshing = true;
+  const btn = el('refreshBtn'), label = el('refreshLabel');
+  btn.classList.add('spin');
+  btn.disabled = true;
+  label.textContent = '불러오는 중…';
+  if (!auto) setStatus('loading', 'rates.json에서 최신 금리를 불러오는 중이에요…');
+  let next = null;
+  try{
+    const res = await fetch(RATES_URL + '?t=' + Date.now(), {cache:'no-store'});
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const json = await res.json();
+    const okShape = json && Array.isArray(json.products) && json.products.length
+      && Array.isArray(json.products[0].tiers);
+    if (!okShape) throw new Error('형식이 맞지 않는 데이터');
+    next = json;
+  }catch(err){
+    next = null;
+  }
+  refreshing = false;
+  btn.classList.remove('spin');
+  btn.disabled = false;
+  label.textContent = '최신 금리 불러오기';
+
+  if (!next){
+    const basis = DATA.verified_on || '2026-12-05';
+    if (auto){
+      setStatus('error', `저장된 최신본(rates.json)을 불러오지 못해 <b>${basis} 공시</b> 기준을 화면에 그대로 보여 드려요. <b>🔄</b> 버튼으로 다시 시도할 수 있어요.`);
+    } else {
+      setStatus('error', `최신 데이터를 불러오지 못했어요. 화면은 <b>${basis} 공시</b> 기준을 그대로 두었으니 잠시 뒤 다시 눌러 주세요.`);
+    }
+    return false;
+  }
+
+  DATA = next;
+  lastCheckedAt = next.last_checked_at || lastCheckedAt;
+  renderAll();
+  const stamp = checkedLabel();
+  setStatus('ok', `최신 데이터를 불러왔습니다${stamp ? ` · 최근 확인 <b>${stamp}</b>` : ''} · 공시 기준 <b>${DATA.verified_on || '2026-12-05'}</b>`);
+  return true;
+}
+el('refreshBtn').addEventListener('click', () => { loadRates(false); });
+
 /* ── 시작 ─────────────────────────────────────────── */
 document.documentElement.setAttribute('data-theme', themeNow());
 renderAll();
+loadRates(true);
 })();
 </script>
 </body>
