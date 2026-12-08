@@ -1,6 +1,6 @@
 {
   "verified_on": "2026-12-05",
-  "last_checked_at": "2026-12-08 09:34 KST",
+  "last_checked_at": "2026-12-08 10:38 KST",
   "basis": "세전 연이율 · 2026-12-05 각 저축은행 공식 상품공시 확인",
   "products": [
     {
@@ -518,6 +518,41 @@
         "파킹통장(비대면 전용상품)"
       ],
       "source": "https://www.charmbank.co.kr/gdm/productInfo1600"
+    },
+    {
+      "id": "moa",
+      "bank": "모아저축은행",
+      "name": "e-모아 파킹통장",
+      "tag": "비대면",
+      "top": 4.0,
+      "tiers": [
+        {
+          "upto": 1000000,
+          "rate": 4.0
+        },
+        {
+          "upto": 10000000,
+          "rate": 3.5
+        },
+        {
+          "upto": null,
+          "rate": 1.0
+        }
+      ],
+      "whole": false,
+      "bonus": null,
+      "pay_cycle": "quarterly",
+      "anytime": false,
+      "settle": "3·6·9·12월 셋째 주 토요일 결산 → 다음 날 원금 가산",
+      "target": "만 19세 이상 실명의 개인 (1인 1계좌) · SB톡톡+ 앱 비대면 (최근 20영업일 내 요구불 계좌 개설 이력 없는 고객)",
+      "taxfree": false,
+      "note": "1백만원까지 4.00%, 1백만~1천만원 3.50%, 1천만원 초과 1.00%. 우대조건 없이 잔액 구간만으로 적용돼 1천만원이면 가중평균 3.55%. 공시 시행일 2026-11-05.",
+      "bb_rate": 4.0,
+      "bb_names": [
+        "e-모아 파킹통장",
+        "e-모아파킹통장"
+      ],
+      "source": "https://www.moasb.co.kr/ProdList_001.act?rnum=70"
     },
     {
       "id": "ok_viz",

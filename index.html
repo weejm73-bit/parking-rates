@@ -7,10 +7,10 @@
 <meta name="theme-color" content="#F4F1EB" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#090E16" media="(prefers-color-scheme: dark)">
 <title>파킹통장 금리판 · 2026-12-05 공식 상품공시 기준</title>
-<meta name="description" content="2026-12-05 각 저축은행 공식 상품공시를 직접 확인한 파킹통장 15종 금리 순위. 세전·세후 실효금리와 예치금별 예상 이자를 바로 계산합니다.">
+<meta name="description" content="2026-12-05 각 저축은행 공식 상품공시를 직접 확인한 파킹통장 16종 금리 순위. 세전·세후 실효금리와 예치금별 예상 이자를 바로 계산합니다.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="파킹통장 금리판 · 세전 → 세후 실효금리 순위">
-<meta property="og:description" content="2026-12-05 공식 상품공시 기준 파킹통장 15종. 예치금을 넣으면 상품별 연·월 예상 이자를 바로 계산해 드립니다.">
+<meta property="og:description" content="2026-12-05 공식 상품공시 기준 파킹통장 16종. 예치금을 넣으면 상품별 연·월 예상 이자를 바로 계산해 드립니다.">
 <meta property="og:locale" content="ko_KR">
 <meta name="robots" content="index,follow">
 <style>
@@ -20,6 +20,7 @@
   --line:rgba(17,28,46,.11); --line-2:rgba(17,28,46,.06);
   --accent:#8F6516; --accent-2:#B9892F; --accent-soft:rgba(143,101,22,.09);
   --teal:#0E7C66; --warn:#A8412F; --warn-soft:rgba(168,65,47,.08);
+  --pre:#B3261E; --net:#1D4ED8;
   --seg:#EBE6DD;
   --shadow:0 1px 1px rgba(17,28,46,.03), 0 10px 26px -20px rgba(17,28,46,.45);
 }
@@ -29,6 +30,7 @@
   --line:rgba(238,242,248,.11); --line-2:rgba(238,242,248,.06);
   --accent:#E5B65F; --accent-2:#F0C878; --accent-soft:rgba(229,182,95,.13);
   --teal:#4FD1B0; --warn:#FF9483; --warn-soft:rgba(255,148,131,.10);
+  --pre:#FF8C7F; --net:#82B4FF;
   --seg:#1A2433;
   --shadow:0 1px 0 rgba(255,255,255,.03), 0 14px 34px -26px #000;
 }
@@ -241,6 +243,10 @@ figcaption,.amt-big{text-align:right;white-space:nowrap}
 .rpair b{font-family:"JetBrains Mono",monospace;font-size:17.5px;font-weight:700;
   line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .rpair b .pc{font-size:10px;font-weight:600;margin-left:1px}
+/* 세전 이율은 빨강 + 취소선, 세후 이율은 파랑 */
+.rpair .al.pre-rate,.rpair b.pre-rate,.rate.pre-rate{color:var(--pre);
+  text-decoration:line-through;text-decoration-thickness:1.5px;text-decoration-color:currentColor}
+.rpair .al.net-rate,.rpair b.net-rate,.rate.net-rate{color:var(--net)}
 .rrate .bl{display:block;font-size:9.5px;font-weight:700;color:var(--muted);margin-top:3.5px;
   letter-spacing:-.005em}
 .rr-chev{color:var(--muted);font-size:11px;line-height:1;transition:transform .16s;margin-left:auto;
@@ -315,7 +321,9 @@ figcaption,.amt-big{text-align:right;white-space:nowrap}
 table.tiers{width:100%;border-collapse:collapse;margin:0 0 8px;font-size:11px;table-layout:fixed}
 table.tiers th{font-size:9.5px;font-weight:700;color:var(--muted);text-align:right;padding:0 0 4px;letter-spacing:0}
 table.tiers th:first-child{text-align:left}
-table.tiers th.th-net{color:var(--teal)}
+table.tiers th.th-pre{color:var(--pre)}
+table.tiers th.th-net{color:var(--net)}
+table.tiers td.n.pre-rate,table.tiers td.pre-rate{color:var(--pre);text-decoration:line-through;text-decoration-thickness:1.2px}
 table.tiers td{padding:3px 0;border-top:1px solid var(--line-2);text-align:right;color:var(--ink-2);
   overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 table.tiers td:first-child{text-align:left}
@@ -327,7 +335,8 @@ table.tiers col.c3{width:22%}table.tiers col.c4{width:22%}
 .eff-pair .ep{display:flex;align-items:baseline;gap:5px}
 .eff-pair .ep-l{width:56px;flex:0 0 auto;font-weight:700;color:var(--muted);font-size:10px}
 .eff-pair .ep b{font-family:"JetBrains Mono",monospace;font-weight:700;color:var(--ink)}
-.eff-pair .ep.net b{color:var(--teal)}
+.eff-pair .ep.pre b{color:var(--pre);text-decoration:line-through;text-decoration-thickness:1.5px}
+.eff-pair .ep.net b{color:var(--net)}
 .eff-pair .ep .ep-a{margin-left:auto}
 .kv{display:grid;grid-template-columns:58px 1fr;gap:6px 8px;font-size:12px;color:var(--ink-2);line-height:1.45}
 .kv dt{color:var(--muted);font-weight:700;font-size:10.5px;padding-top:1px}
@@ -371,7 +380,7 @@ footer b{color:var(--ink-2)}
     <div class="mark">🏦</div>
     <div>
       <h1>파킹통장 금리판</h1>
-      <p class="sub" id="subline">저축은행 15종 · 세전 → 세후 실효금리 계산</p>
+      <p class="sub" id="subline">저축은행 16종 · 세전 → 세후 실효금리 계산</p>
     </div>
   </div>
   <div class="tools">
@@ -449,15 +458,16 @@ footer b{color:var(--ink-2)}
   실효금리가 같으면 <b>동순위</b>로 매기고, 같은 순위 안에서는 세전·세후가 더 높은 쪽을 위에 두었어요.<br>
   <b>금리는 세전 연이율</b>이고, 이자 계산은 예치 기간 동안 잔액이 그대로 유지된다고 보고 단리를 365일 기준으로 나눈 값이에요.
   카드 오른쪽에 <b>작은 보조금리 → 큰 숫자(지금 고른 기준)</b>를 가로로 나란히 적고, 그 아래 <b>세전 → 세후 실효</b>처럼 어느 쪽에서 어느 쪽으로 바뀐 값인지 밝혀 두었어요. 세후는 이자소득세 15.4%(소득세 14% + 지방소득세 1.4%)를 뺀 값이에요.
+  <b>세전 이율</b>은 <span style="color:var(--pre);text-decoration:line-through">빨간 취소선</span>, <b>세후 이율</b>은 <span style="color:var(--net);font-weight:700">파란 글자</span>로 표시했어요 — 실제로 남는 건 세후 이율이에요.<br>
   실제 상품은 결산일·원금 가산 방식에 따라 몇 천 원 차이가 날 수 있어요.
-  <br>금리·한도는 <b>2026-12-05 각 저축은행 공식 상품공시</b>를 직접 확인한 값이며, 금리 비교 사이트의 표시값은 대조용으로만 참고했어요. 이후 바뀐 금리는 <b>🔄 최신 금리 불러오기</b>를 누르거나 페이지를 다시 열 때 <b>rates.json</b>에서 새로 받아 옵니다.
+  <br>금리·한도는 <b>2026-12-05 각 저축은행 공식 상품공시</b>를 직접 확인한 값이며(모아저축은행 e-모아 파킹통장은 2026-12-08 원문 추가 확인), 금리 비교 사이트의 표시값은 대조용으로만 참고했어요. 이후 바뀐 금리는 <b>🔄 최신 금리 불러오기</b>를 누르거나 페이지를 다시 열 때 <b>rates.json</b>에서 새로 받아 옵니다.
   가입 전 해당 은행 앱·홈페이지에서 그날의 금리를 꼭 다시 확인하세요.
 </footer>
 
 <script id="ratesData" type="application/json">
 {
   "verified_on": "2026-12-05",
-  "last_checked_at": "2026-12-08 09:34 KST",
+  "last_checked_at": "2026-12-08 10:38 KST",
   "basis": "세전 연이율 · 2026-12-05 각 저축은행 공식 상품공시 확인",
   "products": [
     {
@@ -977,6 +987,41 @@ footer b{color:var(--ink-2)}
       "source": "https://www.charmbank.co.kr/gdm/productInfo1600"
     },
     {
+      "id": "moa",
+      "bank": "모아저축은행",
+      "name": "e-모아 파킹통장",
+      "tag": "비대면",
+      "top": 4.0,
+      "tiers": [
+        {
+          "upto": 1000000,
+          "rate": 4.0
+        },
+        {
+          "upto": 10000000,
+          "rate": 3.5
+        },
+        {
+          "upto": null,
+          "rate": 1.0
+        }
+      ],
+      "whole": false,
+      "bonus": null,
+      "pay_cycle": "quarterly",
+      "anytime": false,
+      "settle": "3·6·9·12월 셋째 주 토요일 결산 → 다음 날 원금 가산",
+      "target": "만 19세 이상 실명의 개인 (1인 1계좌) · SB톡톡+ 앱 비대면 (최근 20영업일 내 요구불 계좌 개설 이력 없는 고객)",
+      "taxfree": false,
+      "note": "1백만원까지 4.00%, 1백만~1천만원 3.50%, 1천만원 초과 1.00%. 우대조건 없이 잔액 구간만으로 적용돼 1천만원이면 가중평균 3.55%. 공시 시행일 2026-11-05.",
+      "bb_rate": 4.0,
+      "bb_names": [
+        "e-모아 파킹통장",
+        "e-모아파킹통장"
+      ],
+      "source": "https://www.moasb.co.kr/ProdList_001.act?rnum=70"
+    },
+    {
       "id": "ok_viz",
       "bank": "OK저축은행",
       "name": "OK대박통장 비즈플러스",
@@ -1286,9 +1331,9 @@ function detailOf(p, principal, days, taxInfo){
   let tierTable = '';
   if (principal > 0){
     tierTable = `<table class="tiers"><colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"></colgroup>`
-      + `<thead><tr><th>${p.whole?'잔액 구간':'구간'}</th><th>금리</th><th>이자(세전)</th><th class="th-net">이자(세후)</th></tr></thead><tbody>`;
+      + `<thead><tr><th>${p.whole?'잔액 구간':'구간'}</th><th class="th-pre">금리(세전)</th><th class="th-pre">이자(세전)</th><th class="th-net">이자(세후)</th></tr></thead><tbody>`;
     const line = (label, rate, interest) =>
-      `<tr><td>${label}</td><td class="n">${rate}</td><td class="n">${won(interest)}</td><td class="net">${won(interest*(1-TAX))}</td></tr>`;
+      `<tr><td>${label}</td><td class="n pre-rate">${rate}</td><td class="n">${won(interest)}</td><td class="net">${won(interest*(1-TAX))}</td></tr>`;
     tierTable += (p.whole
       ? rows.map(r=>line('잔액 전체', pct(r.rate), r.interest)).join('')
       : rows.map(r=>line(bandLabel(r), pct(r.rate), r.interest)).join('')
@@ -1297,12 +1342,12 @@ function detailOf(p, principal, days, taxInfo){
       tierTable += bonusRows.map(r=>
         `<tr><td>우대 ${wan(r.from)}~${wan(r.to)}원</td><td class="n">+${r.rate.toFixed(2)}%p</td><td class="n">${won(r.interest)}</td><td class="net">${won(r.interest*(1-TAX))}</td></tr>`).join('');
     }
-    tierTable += `<tr><td><b>합계</b></td><td class="n"><b>${pct(grossEff)}</b></td><td class="n"><b>${won(c.gross)}</b></td><td class="net"><b>${won(net)}</b></td></tr>`;
+    tierTable += `<tr><td><b>합계</b></td><td class="n pre-rate"><b>${pct(grossEff)}</b></td><td class="n"><b>${won(c.gross)}</b></td><td class="net"><b>${won(net)}</b></td></tr>`;
     tierTable += `</tbody></table>`;
     tierTable += `<div class="eff-pair">
-      <div class="ep"><span class="ep-l">세전 실효</span><b>${pct(grossEff)}</b><b class="ep-a">${won(c.gross)}</b></div>
-      <div class="ep net"><span class="ep-l">세후 실효</span><b>${pct(netEff)}</b><b class="ep-a">${won(net)}</b></div>
-      ${p.taxfree === true ? `<div class="ep"><span class="ep-l">비과세 시</span><b>${pct(grossEff)}</b><b class="ep-a">${won(c.gross)}</b><span style="color:var(--muted)">세금 없음</span></div>` : ''}
+      <div class="ep pre"><span class="ep-l">세전 실효</span><b class="pre-rate">${pct(grossEff)}</b><b class="ep-a">${won(c.gross)}</b></div>
+      <div class="ep net"><span class="ep-l">세후 실효</span><b class="net-rate">${pct(netEff)}</b><b class="ep-a">${won(net)}</b></div>
+      ${p.taxfree === true ? `<div class="ep net"><span class="ep-l">비과세 시</span><b class="net-rate">${pct(grossEff)}</b><b class="ep-a">${won(c.gross)}</b><span style="color:var(--muted)">세금 없음</span></div>` : ''}
     </div>`;
   }
 
@@ -1370,9 +1415,9 @@ function rowHtml(it, i, principal, days){
       </div>
       <div class="rrate">
         <span class="rpair" aria-label="${other.label} ${rate2(other.eff)}% → ${main.label} ${rate2(main.eff)}%">
-          <span class="al">${rate2(other.eff)}<span class="pc">%</span></span>
+          <span class="al ${other.cls}">${rate2(other.eff)}<span class="pc">%</span></span>
           <span class="ar" aria-hidden="true">→</span>
-          <b>${rate2(main.eff)}<span class="pc">%</span></b>
+          <b class="${main.cls}">${rate2(main.eff)}<span class="pc">%</span></b>
         </span>
         <span class="bl">${pairLabel}</span>
       </div>
@@ -1399,9 +1444,9 @@ function cardHtml(it, i, principal, days){
         </div>
         <div class="amt-big">
           <span class="rpair big" aria-label="${other.label} ${rate2(other.eff)}% → ${main.label} ${rate2(main.eff)}%">
-            <span class="al">${rate2(other.eff)}<span class="pc">%</span></span>
+            <span class="al ${other.cls}">${rate2(other.eff)}<span class="pc">%</span></span>
             <span class="ar" aria-hidden="true">→</span>
-            <span class="rate mono">${rate2(main.eff)}<span class="pct">%</span></span>
+            <span class="rate mono ${main.cls}">${rate2(main.eff)}<span class="pct">%</span></span>
           </span>
           <span class="rate-cap">${pairLabel}</span>
           <span class="interest mono">${won(main.amt)}</span>
@@ -1430,16 +1475,16 @@ function renderList(){
       const grossEff = c.eff, netEff = eff(net), freeEff = eff(free);
       let main, other, pairLabel;
       if (state.tax === 'pre'){
-        main  = {label:'세전 실효', eff:grossEff, amt:c.gross, eq:false};
-        other = {label:'세후', eff:netEff, amt:net};
+        main  = {label:'세전 실효', eff:grossEff, amt:c.gross, eq:false, cls:'pre-rate'};
+        other = {label:'세후', eff:netEff, amt:net, cls:'net-rate'};
         pairLabel = '세후 → 세전 실효';
       } else if (state.tax === 'free' && p.taxfree !== false){
-        main  = {label:'비과세 실효', eff:freeEff, amt:free, eq:p.taxfree === true};
-        other = {label:'일반세후', eff:netEff, amt:net};
+        main  = {label:'비과세 실효', eff:freeEff, amt:free, eq:p.taxfree === true, cls:'net-rate'};
+        other = {label:'일반세후', eff:netEff, amt:net, cls:'net-rate'};
         pairLabel = '일반세후 → 비과세 실효';
       } else {
-        main  = {label:'세후 실효', eff:netEff, amt:net, eq:false};
-        other = {label:'세전', eff:grossEff, amt:c.gross};
+        main  = {label:'세후 실효', eff:netEff, amt:net, eq:false, cls:'net-rate'};
+        other = {label:'세전', eff:grossEff, amt:c.gross, cls:'pre-rate'};
         pairLabel = '세전 → 세후 실효';
       }
       return {p, c, net, netEff, grossEff, ti, main, other, pairLabel};
